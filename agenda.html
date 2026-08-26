@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda una reunión — ESTUDIOARQ</title>
+<meta name="description" content="Agenda una reunión con ESTUDIOARQ. Elige el día y la hora que prefieras, franjas de 40 minutos desde las 14:30.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.estudioarq.com/agenda.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23171512'/%3E%3Ctext x='50' y='68' font-family='sans-serif' font-size='54' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-nav" id="siteNav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="logo-wrap">
+      <span class="logo adaptive">ESTUDIO<b>ARQ</b></span>
+      <span class="logo-sub adaptive">Arquitectura &amp; Construcción</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#servicios" class="adaptive">Servicios</a>
+      <a href="portafolio.html" class="adaptive" data-page="portafolio.html">Portafolio</a>
+      <a href="nosotros.html" class="adaptive" data-page="nosotros.html">Nosotros</a>
+      <a href="contacto.html" class="adaptive" data-page="contacto.html">Contacto</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://wa.me/593990000000" target="_blank" rel="noopener" class="btn btn-adaptive btn-sweep wsp-header">
+        <span class="btn-label">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.28 1.18-1.77 1.24-.45.06-1.02.08-1.65-.1-.38-.11-.87-.28-1.5-.55-2.64-1.14-4.36-3.8-4.5-3.98-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.18.24-.26.53-.33.7-.33.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.13.29-.26.44-.13.15-.27.34-.39.46-.13.13-.26.27-.11.53.15.26.68 1.12 1.46 1.81 1 .89 1.85 1.17 2.11 1.3.26.13.41.11.56-.07.15-.18.64-.75.81-1.01.17-.26.34-.22.57-.13.24.09 1.5.71 1.76.84.26.13.43.19.5.3.06.11.06.62-.16 1.24z"/></svg>
+          WhatsApp
+        </span>
+      </a>
+      <a href="agenda.html" class="btn btn-solid btn-sweep"><span class="btn-label">Agenda una reunión</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="booking tight booking-first" data-bg="light">
+    <div class="wrap booking-grid">
+      <div class="reveal">
+        <div class="rule"></div>
+        <p class="eyebrow">Agenda una reunión</p>
+        <h1 style="font-size:clamp(1.7rem, 2.8vw, 2.3rem); font-weight:200; margin-bottom:14px;">Elige el día y la hora que mejor te convenga</h1>
+        <p class="desc" style="color:var(--ink-soft); max-width:42ch; margin-bottom:30px;">Reuniones de 40 minutos, presenciales u online, para conversar sobre tu proyecto. Sin costo ni compromiso.</p>
+        <div class="day-list" id="dayList"></div>
+      </div>
+
+      <div class="slot-panel reveal" id="slotPanel">
+        <div id="slotStep">
+          <h2 id="slotDayTitle">Horarios disponibles</h2>
+          <p class="sub">Cada franja dura 40 minutos, desde las 14:30.</p>
+          <div class="slot-grid" id="slotGrid"></div>
+          <button type="button" class="btn btn-solid" id="continueBtn" disabled>Continuar</button>
+        </div>
+
+        <div class="booking-confirm" id="confirmStep">
+          <h2>Confirma tu reunión</h2>
+          <p class="sub">Te enviaremos la confirmación por email y WhatsApp.</p>
+          <div class="booking-summary" id="bookingSummary"></div>
+          <form id="bookingForm">
+            <div class="form-row">
+              <div class="field"><label for="bNombre">Nombre</label><input id="bNombre" name="nombre" type="text" required placeholder="Tu nombre completo"></div>
+              <div class="field"><label for="bTelefono">Teléfono / WhatsApp</label><input id="bTelefono" name="telefono" type="tel" required placeholder="+593 9 1234 5678"></div>
+            </div>
+            <div class="field"><label for="bEmail">Email</label><input id="bEmail" name="email" type="email" required placeholder="tu@email.com"></div>
+            <div class="field"><label for="bMensaje">¿De qué quieres hablar?</label><textarea id="bMensaje" name="mensaje" placeholder="Construcción, consultoría, asesoría, ArchViz..."></textarea></div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline-dark" id="backBtn" style="flex:0 0 auto;">Volver</button>
+              <button type="submit" class="btn btn-solid" style="flex:1;">Confirmar reunión</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="form-success" id="bookingSuccess">
+          <p>Reunión agendada</p>
+          <span id="bookingSuccessDetail">Te esperamos — recibirás la confirmación por WhatsApp y email.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" data-bg="dark">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">ESTUDIO<b>ARQ</b></a>
+      <p class="footer-desc">Transformamos ideas en espacios extraordinarios. Arquitectura de excelencia para Guayaquil - Ecuador | Barcelona - España</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Enlaces</p>
+      <a href="index.html#servicios">Servicios</a>
+      <a href="portafolio.html">Portafolio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Síguenos</p>
+      <div class="footer-social">
+        <a href="#" aria-label="LinkedIn" class="social-btn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.13 2.07 2.07 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year"></span> EstudioARQ. Todos los derechos reservados.</span>
+    <span>Diseñado por Sinergia Medios Digitales</span>
+  </div>
+</footer>
+
+<a class="wsp-float" href="https://wa.me/593990000000?text=Hola%2C%20quiero%20agendar%20una%20reuni%C3%B3n" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.28 1.18-1.77 1.24-.45.06-1.02.08-1.65-.1-.38-.11-.87-.28-1.5-.55-2.64-1.14-4.36-3.8-4.5-3.98-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.18.24-.26.53-.33.7-.33.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.13.29-.26.44-.13.15-.27.34-.39.46-.13.13-.26.27-.11.53.15.26.68 1.12 1.46 1.81 1 .89 1.85 1.17 2.11 1.3.26.13.41.11.56-.07.15-.18.64-.75.81-1.01.17-.26.34-.22.57-.13.24.09 1.5.71 1.76.84.26.13.43.19.5.3.06.11.06.62-.16 1.24z"/></svg>
+</a>
+
+<script src="js/main.js"></script>
+<script>
+  // ---------- Agenda: 5 franjas de 40 min desde las 14:30 ----------
+  const DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+
+  function buildSlots() {
+    const slots = [];
+    let start = 14 * 60 + 30; // 14:30 en minutos
+    for (let i = 0; i < 5; i++) {
+      const from = start + i * 40;
+      const to = from + 40;
+      const fmt = m => {
+        const h = Math.floor(m / 60), mi = m % 60;
+        return `${String(h).padStart(2,'0')}:${String(mi).padStart(2,'0')}`;
+      };
+      slots.push({ id: 'slot-' + i, label: `${fmt(from)} – ${fmt(to)}` });
+    }
+    return slots;
+  }
+
+  // Genera los próximos 6 días hábiles (lunes a sábado)
+  function buildDays() {
+    const days = [];
+    let d = new Date();
+    while (days.length < 6) {
+      d.setDate(d.getDate() + 1);
+      if (d.getDay() === 0) continue; // sin domingos
+      days.push(new Date(d));
+    }
+    return days;
+  }
+
+  const days = buildDays();
+  const dayList = document.getElementById('dayList');
+  const slotGrid = document.getElementById('slotGrid');
+  const slotDayTitle = document.getElementById('slotDayTitle');
+  const continueBtn = document.getElementById('continueBtn');
+  const slotStep = document.getElementById('slotStep');
+  const confirmStep = document.getElementById('confirmStep');
+  const bookingSummary = document.getElementById('bookingSummary');
+  const backBtn = document.getElementById('backBtn');
+  const bookingForm = document.getElementById('bookingForm');
+  const bookingSuccess = document.getElementById('bookingSuccess');
+  const bookingSuccessDetail = document.getElementById('bookingSuccessDetail');
+
+  let selectedDayIndex = 0;
+  let selectedSlot = null;
+
+  // Simula un par de franjas ya ocupadas por día, de forma determinista
+  function takenForDay(idx) {
+    const patterns = [[1], [], [0, 3], [2], [4], []];
+    return patterns[idx % patterns.length];
+  }
+
+  function renderDays() {
+    dayList.innerHTML = '';
+    days.forEach((d, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day-btn' + (idx === selectedDayIndex ? ' is-active' : '');
+      btn.innerHTML = `<span class="d-name">${DIAS[d.getDay()]}</span><span class="d-date">${d.getDate()} ${MESES[d.getMonth()]}</span>`;
+      btn.addEventListener('click', () => { selectedDayIndex = idx; selectedSlot = null; renderDays(); renderSlots(); });
+      dayList.appendChild(btn);
+    });
+  }
+
+  function renderSlots() {
+    const d = days[selectedDayIndex];
+    slotDayTitle.textContent = `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`;
+    const slots = buildSlots();
+    const taken = takenForDay(selectedDayIndex);
+    slotGrid.innerHTML = '';
+    slots.forEach((s, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const isTaken = taken.includes(i);
+      btn.className = 'slot-btn' + (isTaken ? ' is-taken' : '') + (selectedSlot === i ? ' is-selected' : '');
+      btn.textContent = s.label;
+      btn.disabled = isTaken;
+      btn.addEventListener('click', () => {
+        selectedSlot = i;
+        continueBtn.disabled = false;
+        renderSlots();
+      });
+      slotGrid.appendChild(btn);
+    });
+    continueBtn.disabled = selectedSlot === null;
+  }
+
+  continueBtn.addEventListener('click', () => {
+    const d = days[selectedDayIndex];
+    const slots = buildSlots();
+    const chosen = slots[selectedSlot];
+    bookingSummary.innerHTML = `<b>${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}</b><br>${chosen.label} (40 min)`;
+    slotStep.style.display = 'none';
+    confirmStep.classList.add('is-visible');
+  });
+
+  backBtn.addEventListener('click', () => {
+    confirmStep.classList.remove('is-visible');
+    slotStep.style.display = 'block';
+  });
+
+  bookingForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = days[selectedDayIndex];
+    const slots = buildSlots();
+    const chosen = slots[selectedSlot];
+    bookingSuccessDetail.textContent = `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}, ${chosen.label} — te esperamos.`;
+    document.getElementById('slotPanel').querySelector('#slotStep')?.remove();
+    confirmStep.classList.remove('is-visible');
+    confirmStep.style.display = 'none';
+    bookingSuccess.style.display = 'block';
+  });
+
+  renderDays();
+  renderSlots();
+</script>
+</body>
+</html>
