@@ -8,16 +8,17 @@
  *
  * Índice (en el orden en que aparecen abajo):
  *   1. Header: compactado al hacer scroll + color según fondo (claro/oscuro)
- *   2. Link activo del menú según la página actual
- *   3. Carrusel del Hero (crossfade + ken burns)
- *   4. Reveal genérico al hacer scroll (clase .reveal)
- *   5. Parallax de números en Servicios (NO TOCAR sin motivo — ver aviso)
- *   6. Parallax + zoom de la imagen de "Nuestra historia"
- *   7. Portafolio: tarjetas "sticky" por mouse + modal + "Ver más"
- *   8. Parallax de la imagen grande en páginas internas (page-hero)
- *   9. Formulario de contacto (envío simulado, sin backend)
- *  10. Equipo: zoom de imágenes al hacer scroll
- *  11. Sistema de transición "sticky" entre secciones (helpers + wiring)
+ *   2. Menú móvil (ícono hamburguesa + panel de navegación)
+ *   3. Link activo del menú según la página actual
+ *   4. Carrusel del Hero (crossfade + ken burns)
+ *   5. Reveal genérico al hacer scroll (clase .reveal)
+ *   6. Parallax de números en Servicios (NO TOCAR sin motivo — ver aviso)
+ *   7. Parallax + zoom de la imagen de "Nuestra historia"
+ *   8. Portafolio: tarjetas "sticky" por mouse + modal + "Ver más"
+ *   9. Parallax de la imagen grande en páginas internas (page-hero)
+ *  10. Formulario de contacto (envío simulado, sin backend)
+ *  11. Equipo: zoom de imágenes al hacer scroll
+ *  12. Sistema de transición "sticky" entre secciones (helpers + wiring)
  * ---------------------------------------------------------------------
  */
 document.addEventListener('DOMContentLoaded', function () {
@@ -60,14 +61,38 @@ document.addEventListener('DOMContentLoaded', function () {
     updateHeaderTone();
   }
 
-  // ============ 2. LINK ACTIVO DEL MENÚ ============
+  // ============ 2. MENÚ MÓVIL ============
+  // Ícono de hamburguesa: abre/cierra el panel de navegación en pantallas
+  // de smartphone (≤680px, ver media query en style.css). Se cierra al
+  // tocar un link o al presionar Escape.
+  const navToggle = document.getElementById('navToggle');
+  const navLinksEl = document.getElementById('navLinks');
+  if (navToggle && navLinksEl) {
+    function setMenuOpen(open) {
+      navToggle.classList.toggle('is-open', open);
+      navLinksEl.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    navToggle.addEventListener('click', () => {
+      setMenuOpen(!navLinksEl.classList.contains('is-open'));
+    });
+    navLinksEl.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => setMenuOpen(false));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    });
+  }
+
+  // ============ 3. LINK ACTIVO DEL MENÚ ============
   // Resaltar link activo del menú según la página actual
   const path = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.nav-links a[data-page]').forEach(a => {
     if (a.dataset.page === path) a.classList.add('is-active');
   });
 
-  // ============ 3. CARRUSEL DEL HERO ============
+  // ============ 4. CARRUSEL DEL HERO ============
   // Carrusel de hero: crossfade + ken burns
   const slides = document.querySelectorAll('.hero-slide');
   const dotsWrap = document.getElementById('heroDots');
@@ -93,14 +118,14 @@ document.addEventListener('DOMContentLoaded', function () {
     setInterval(() => { goToSlide((current + 1) % slides.length); }, 5000);
   }
 
-  // ============ 4. REVEAL GENÉRICO AL HACER SCROLL ============
+  // ============ 5. REVEAL GENÉRICO AL HACER SCROLL ============
   // Reveal on scroll
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // ============ 5. SERVICIOS: parallax de números ============
+  // ============ 6. SERVICIOS: parallax de números ============
   // ⚠️ AVISO: esta sección (y toda la de Servicios en CSS/HTML) costó
   // mucho ajustar — no modificar sin que se pida explícitamente.
   // Parallax suave en la sección de servicios (fondo + números)
@@ -128,18 +153,25 @@ document.addEventListener('DOMContentLoaded', function () {
     onParallax();
   }
 
-  // ============ 6. "NUESTRA HISTORIA": imagen — zoom in + desplazamiento ============
+  // ============ 7. "NUESTRA HISTORIA": imagen — zoom in + desplazamiento ============
   // La imagen se desplaza levemente hacia la derecha (recortada por el
   // overflow:hidden del contenedor, así nunca se monta sobre el texto) y
-  // aplica el efecto de salida enfoque→desenfoque + zoom in, activado
-  // enseguida, a medida que se acerca la sección "Equipo".
+  // aplica el efecto de salida enfoque→desenfoque + zoom in a medida que
+  // se acerca la sección "Equipo".
+  //
+  // En TODOS los dispositivos (escritorio, smartphone y tablet) el
+  // efecto queda "cerrado" hasta que se haya visto por completo el
+  // último texto de la sección — la tarjeta "03 Sostenibilidad" — recién
+  // ahí se activa, y lo hace enseguida (ver makeGate en la sección 12).
   const aboutMediaImg = document.querySelector('.about-media img');
   const historiaNextSection = document.getElementById('panelEquipo');
+  const historiaLastValue = document.querySelector('.value-row .value-card:last-child');
   if (aboutMediaImg && historiaNextSection) {
+    const historiaImgGateOpen = makeGate(historiaLastValue, true);
     let tickingHistoriaImg = false;
     function updateHistoriaImg() {
       const vh = window.innerHeight || document.documentElement.clientHeight;
-      const out = eased(scrollProgress(historiaNextSection, vh), 0.05);
+      const out = historiaImgGateOpen(vh) ? eased(scrollProgress(historiaNextSection, vh), 0.05) : 0;
       const translateX = out * 46; // hacia la derecha
       const scale = 1 + out * 0.16; // zoom in
       aboutMediaImg.style.opacity = String(Math.max(1 - out * 1.1, 0));
@@ -153,7 +185,7 @@ document.addEventListener('DOMContentLoaded', function () {
     updateHistoriaImg();
   }
 
-  // ============ 7. PORTAFOLIO: tarjetas, modal y "Ver más" ============
+  // ============ 8. PORTAFOLIO: tarjetas, modal y "Ver más" ============
   // Portafolio / Obras destacadas: activación "sticky" por mouse — la
   // tarjeta activada (2/4 de ancho, zoom, número e info) se queda así
   // hasta que el mouse activa otra tarjeta del mismo grupo.
@@ -223,7 +255,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // ============ 8. PARALLAX DE IMAGEN GRANDE EN PÁGINAS INTERNAS ============
+  // ============ 9. PARALLAX DE IMAGEN GRANDE EN PÁGINAS INTERNAS ============
   // Parallax en la imagen grande de cabecera (page-hero) al hacer scroll
   const pageHeroImg = document.querySelector('.page-hero-bg img');
   if (pageHeroImg) {
@@ -243,7 +275,7 @@ document.addEventListener('DOMContentLoaded', function () {
     onHeroParallax();
   }
 
-  // ============ 9. FORMULARIO DE CONTACTO ============
+  // ============ 10. FORMULARIO DE CONTACTO ============
   // Formulario de leads (contacto) — página estática, sin backend propio.
   const form = document.getElementById('leadForm');
   if (form) {
@@ -254,7 +286,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // ============ 10. EQUIPO: ZOOM DE IMÁGENES AL HACER SCROLL ============
+  // ============ 11. EQUIPO: ZOOM DE IMÁGENES AL HACER SCROLL ============
   // Equipo: imágenes con efecto de zoom out mientras se hace scroll,
   // igual que la imagen de "Nuestra historia" (independiente del hover).
   document.querySelectorAll('.team-card img').forEach(img => {
@@ -269,7 +301,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // ============ 11. SISTEMA DE TRANSICIÓN "STICKY" ENTRE SECCIONES ============
+  // ============ 12. SISTEMA DE TRANSICIÓN "STICKY" ENTRE SECCIONES ============
   //
   // Cómo funciona (resumen para poder tocarlo a mano sin sorpresas):
   //
@@ -281,18 +313,33 @@ document.addEventListener('DOMContentLoaded', function () {
   //    definido cerca de ".sticky-panel" en style.css) para que la que
   //    viene después pinte por encima de la que queda fija debajo.
   //
-  //  · JS (aquí abajo): dos funciones hacen todo el trabajo visual:
+  //  · JS (aquí abajo): dos funciones hacen todo el trabajo visual, más
+  //    un helper de "compuerta" (makeGate) que ambas pueden usar:
   //
-  //      wirePanelTransition(contentEl, selfSectionEl, nextSectionEl, outThreshold)
+  //      wirePanelTransition(contentEl, selfSectionEl, nextSectionEl, outThreshold, gateEl, gateAllDevices)
   //        "Entrada" (desenfoque→enfoque + zoom out) mientras selfSectionEl
   //        sube a su posición, y opcionalmente "salida" (se desvanece y
   //        desenfoca) cuando nextSectionEl empieza a cubrirla. Pasar
   //        nextSectionEl = null si esa sección no debe ocultarse nunca.
+  //        (La entrada nunca se retrasa por gateEl — sólo la salida.)
   //
-  //      wireOutgoingZoomIn(contentEl, nextSectionEl, outThreshold)
+  //      wireOutgoingZoomIn(contentEl, nextSectionEl, outThreshold, gateEl, gateAllDevices)
   //        Sólo "salida" (enfoque→desenfoque + zoom in): empieza nítida y
   //        a tamaño normal, y se desenfoca/agranda cuando nextSectionEl
   //        la cubre. Se usa para el Hero y para "Nosotros".
+  //
+  //      makeGate(gateEl, gateAllDevices)
+  //        Devuelve una función isOpen(vh) que hay que consultar en cada
+  //        tick: antes de que gateEl se haya visto por completo en
+  //        pantalla al menos una vez, responde false (el efecto de
+  //        salida queda "cerrado", sin animar); después, true para
+  //        siempre. Si gateAllDevices es false (por defecto), sólo
+  //        aplica en móvil/tablet — en escritorio se considera abierta
+  //        desde el inicio. Si gateEl es null, siempre está abierta.
+  //        Ejemplos ya usados: el Hero no se desenfoca hasta ver el
+  //        botón de WhatsApp (sólo en móvil/tablet); "Nuestra historia"
+  //        no se desenfoca hasta ver la tarjeta "03 Sostenibilidad" (en
+  //        todos los dispositivos).
   //
   //    outThreshold (0 a 1) es qué porcentaje del recorrido de scroll debe
   //    pasar ANTES de que empiece a notarse el efecto — con un valor bajo
@@ -318,12 +365,44 @@ document.addEventListener('DOMContentLoaded', function () {
     if (raw <= threshold) return 0;
     return Math.min((raw - threshold) / (1 - threshold), 1);
   }
+  // "Móvil o tablet" (vertical u horizontal): mismo corte de ancho que la
+  // media query de 1024px usada para tablet en style.css. Se usa para
+  // aplicar la "compuerta" (gate) que retrasa un efecto de salida hasta
+  // que cierto elemento ya se haya visto completo — en pantallas chicas,
+  // donde hay menos espacio para leer antes de que el scroll dispare el
+  // efecto (salvo que se pida para todos los dispositivos, ver abajo).
+  function isMobileOrTablet() {
+    return window.innerWidth <= 1024;
+  }
+
+  // "Compuerta" reutilizable: dado un gateEl, devuelve una función que
+  // hay que llamar en cada tick de scroll y que responde si el efecto ya
+  // puede activarse. Antes de que gateEl se haya mostrado por completo en
+  // pantalla al menos una vez, la respuesta es false; a partir de ahí
+  // queda true para siempre (no se vuelve a cerrar aunque se suba de
+  // nuevo). Si gateAllDevices es false (por defecto), la compuerta sólo
+  // aplica en móvil/tablet — en escritorio se considera abierta desde el
+  // inicio. Si gateEl es null, siempre está abierta.
+  function makeGate(gateEl, gateAllDevices) {
+    let open = !gateEl;
+    return function isOpen(vh) {
+      if (open) return true;
+      if (!gateAllDevices && !isMobileOrTablet()) { open = true; return true; }
+      const rect = gateEl.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.bottom <= vh) open = true;
+      return open;
+    };
+  }
 
   // Entrada (desenfoque→enfoque + zoom out) opcionalmente combinada con
   // desvanecimiento de salida cuando llega la siguiente sección.
-  function wirePanelTransition(contentEl, selfSectionEl, nextSectionEl, outThreshold) {
+  //
+  // gateEl / gateAllDevices (opcionales): ver makeGate — retrasan sólo la
+  // parte de SALIDA (la entrada nunca se retrasa).
+  function wirePanelTransition(contentEl, selfSectionEl, nextSectionEl, outThreshold, gateEl, gateAllDevices) {
     if (!contentEl || !selfSectionEl) return;
     outThreshold = outThreshold === undefined ? 0.6 : outThreshold;
+    const gateOpen = makeGate(gateEl, gateAllDevices);
     let ticking = false;
     function update() {
       const vh = window.innerHeight || document.documentElement.clientHeight;
@@ -332,7 +411,7 @@ document.addEventListener('DOMContentLoaded', function () {
       let blur = (1 - settled) * 14;
       const scale = 1 + (1 - settled) * 0.14;
 
-      if (nextSectionEl) {
+      if (nextSectionEl && gateOpen(vh)) {
         const out = eased(scrollProgress(nextSectionEl, vh), outThreshold);
         opacity = Math.max(opacity - out * 1.35, 0);
         blur = Math.min(blur + out * 14, 14);
@@ -351,13 +430,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Salida (enfoque→desenfoque + zoom in): empieza nítido y a tamaño
   // normal, y al cubrirse por la siguiente sección se desenfoca y agranda.
-  function wireOutgoingZoomIn(contentEl, nextSectionEl, outThreshold) {
+  // gateEl / gateAllDevices (opcionales): ver makeGate.
+  function wireOutgoingZoomIn(contentEl, nextSectionEl, outThreshold, gateEl, gateAllDevices) {
     if (!contentEl || !nextSectionEl) return;
     outThreshold = outThreshold === undefined ? 0.6 : outThreshold;
+    const gateOpen = makeGate(gateEl, gateAllDevices);
     let ticking = false;
     function update() {
       const vh = window.innerHeight || document.documentElement.clientHeight;
-      const out = eased(scrollProgress(nextSectionEl, vh), outThreshold);
+      const out = gateOpen(vh) ? eased(scrollProgress(nextSectionEl, vh), outThreshold) : 0;
       contentEl.style.opacity = String(Math.max(1 - out * 1.35, 0));
       contentEl.style.filter = `blur(${Math.min(out * 14, 14)}px)`;
       contentEl.style.transform = `scale(${1 + out * 0.14})`;
@@ -381,14 +462,18 @@ document.addEventListener('DOMContentLoaded', function () {
   if (panelHistoria) {
     // "Nuestra historia": el panel completo (imagen + texto) hace su
     // entrada de desenfoque→enfoque + zoom out al subir, y se desvanece
-    // cuando "Equipo" lo cubre.
-    wirePanelTransition(panelHistoria.querySelector('.sticky-panel-content'), panelHistoria, panelEquipo, 0.6);
+    // cuando "Equipo" lo cubre — pero esa salida no se activa hasta ver
+    // por completo la tarjeta "03 Sostenibilidad" (en TODOS los
+    // dispositivos), para no cubrir contenido que aún no se ha leído.
+    const historiaContent = panelHistoria.querySelector('.sticky-panel-content');
+    const historiaLastValueForPanel = panelHistoria.querySelector('.value-row .value-card:last-child');
+    wirePanelTransition(historiaContent, panelHistoria, panelEquipo, 0.6, historiaLastValueForPanel, true);
 
     // Además, el texto (independiente de la imagen, que tiene su propio
     // efecto de zoom + desplazamiento) suma un efecto de salida propio:
-    // enfoque→desenfoque + zoom in, activado enseguida.
+    // enfoque→desenfoque + zoom in, con la misma compuerta.
     const aboutText = panelHistoria.querySelector('.about-text');
-    if (aboutText) wireOutgoingZoomIn(aboutText, panelEquipo, 0.05);
+    if (aboutText) wireOutgoingZoomIn(aboutText, panelEquipo, 0.05, historiaLastValueForPanel, true);
   }
   if (panelEquipo) {
     // "Equipo": misma entrada de desenfoque→enfoque + zoom out al subir.
@@ -409,7 +494,10 @@ document.addEventListener('DOMContentLoaded', function () {
   if (panelHero) {
     // Hero: enfoque→desenfoque + zoom in al ser cubierto por Partners.
     // Se activa enseguida (umbral muy bajo) apenas empieza el scroll.
-    wireOutgoingZoomIn(panelHero.querySelector('.sticky-panel-content'), panelPartners, 0.05);
+    // En móvil/tablet, además, no se activa hasta haber visto todo el
+    // texto y el botón de WhatsApp (compuerta — ver wireOutgoingZoomIn).
+    const heroWhatsappBtn = panelHero.querySelector('.hero-actions a:last-child');
+    wireOutgoingZoomIn(panelHero.querySelector('.sticky-panel-content'), panelPartners, 0.05, heroWhatsappBtn);
   }
   if (panelPartners) {
     // Partners: entrada de desenfoque→enfoque + zoom out al subir sobre

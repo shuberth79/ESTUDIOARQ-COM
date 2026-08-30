@@ -9,7 +9,7 @@
  *   3. Header / navegación (translúcido, color adaptativo, WhatsApp)
  *   4. Hero (carrusel de home) y cabeceras de páginas internas (.page-hero)
  *   5. Sistema de transición "sticky" entre secciones (ver también
- *      la sección 11 de js/main.js, que es su contraparte en JS)
+ *      la sección 12 de js/main.js, que es su contraparte en JS)
  *   6. Partners & Colaboradores (cinta de logos en loop)
  *   7. Servicios — ⚠️ no modificar sin que se pida explícitamente
  *   8. Nosotros (about-grid, stat-cards, valores, equipo)
@@ -17,7 +17,7 @@
  *  10. Testimonio
  *  11. Contacto (formulario, panel, datos)
  *  12. Agenda (calendario de reuniones)
- *  13. Footer y botón flotante de WhatsApp
+ *  13. Footer y botones flotantes (WhatsApp en escritorio, Agenda en móvil)
  *  14. Responsive (media queries, al final del archivo)
  * ---------------------------------------------------------------------
  */
@@ -118,6 +118,13 @@ header.site-nav.no-promo{top:0;}
 .nav-links a{font-family:var(--sans); font-size:.7rem; font-weight:400; letter-spacing:.14em; text-transform:uppercase;}
 .nav-links a.is-active{border-bottom:1px solid currentColor; padding-bottom:4px;}
 .nav-cta{display:flex; align-items:center; gap:14px;}
+/* Botón hamburguesa: oculto en escritorio, visible sólo en móvil (ver
+   media query al final del archivo, donde se define su comportamiento). */
+.nav-toggle{display:none; width:26px; height:18px; padding:0; background:none; border:none; cursor:pointer; flex-direction:column; justify-content:space-between;}
+.nav-toggle span{display:block; width:100%; height:2px; background:currentColor; border-radius:1px; transition:transform .3s ease, opacity .3s ease;}
+.nav-toggle.is-open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+.nav-toggle.is-open span:nth-child(2){opacity:0;}
+.nav-toggle.is-open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
 .nav-cta .btn{padding:12px 22px; font-size:.68rem;}
 .nav-cta .btn-outline-dark{border-color:currentColor; background:transparent;}
 /* Sobre fondos claros: en vez del blanco invertido por difference (que da
@@ -304,8 +311,8 @@ section.tight{padding:80px 0;}
 .service-row .tags li::before{content:""; position:absolute; left:0; top:9px; width:5px; height:5px; background:var(--ink); border-radius:50%;}
 
 /* ---------- nosotros ---------- */
-.about-grid{display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;}
-.about-media{position:relative; aspect-ratio:4/5; overflow:hidden; width:85%; border-radius:14px;}
+.about-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:center;}
+.about-media{position:relative; aspect-ratio:4/5; overflow:hidden; width:85%; border-radius:14px; justify-self:start;}
 .about-media img{width:100%; height:100%; object-fit:cover; will-change:transform;}
 .about-media-frame{position:absolute; top:-18px; left:-18px; width:70%; height:70%; border-top:1px solid var(--ink); border-left:1px solid var(--ink); z-index:-1;}
 .about-text p.copy{font-family:var(--sans); color:var(--ink-soft); font-size:1.02rem; margin:22px 0 40px; max-width:46ch; font-weight:300;}
@@ -525,10 +532,17 @@ footer.site-footer{background:#57534D; color:rgba(250,249,246,.68); padding:64px
 .footer-col{display:flex; flex-direction:column; gap:12px; align-items:flex-start;}
 .footer-col a{font-family:var(--sans); font-size:.88rem; color:rgba(250,249,246,.75); transition:color .2s ease;}
 .footer-col a:hover{color:var(--paper);}
-.footer-social{display:flex; gap:10px;}
-.social-btn{width:38px; height:38px; border-radius:6px; background:rgba(250,249,246,.12); display:flex; align-items:center; justify-content:center; transition:background .2s ease;}
-.social-btn:hover{background:rgba(250,249,246,.22);}
-.social-btn svg{width:16px; height:16px; fill:var(--paper);}
+.footer-social{display:flex; flex-direction:column; gap:12px;}
+.social-link{
+  display:flex; align-items:center; gap:10px; color:rgba(250,249,246,.75);
+  transition:color .2s ease, transform .3s cubic-bezier(.22,1,.36,1);
+  transform-origin:left center; width:fit-content;
+}
+.social-link:hover{color:var(--paper); transform:scale(1.08);}
+.social-link:hover .social-btn{background:rgba(250,249,246,.22);}
+.social-btn{width:34px; height:34px; border-radius:6px; background:rgba(250,249,246,.12); display:flex; align-items:center; justify-content:center; transition:background .2s ease; flex-shrink:0;}
+.social-btn svg{width:15px; height:15px; fill:var(--paper);}
+.social-name{font-family:var(--sans); font-size:.82rem; font-weight:300;}
 .footer-bottom{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:22px 0; border-top:1px solid rgba(250,249,246,.14); font-family:var(--sans); font-size:.76rem; color:rgba(250,249,246,.55);}
 
 /* ---------- whatsapp float ---------- */
@@ -537,10 +551,30 @@ footer.site-footer{background:#57534D; color:rgba(250,249,246,.68); padding:64px
   background:#25D366; color:#fff; display:flex; align-items:center; justify-content:center;
   box-shadow:0 10px 26px rgba(0,0,0,.28); transition:transform .2s ease;
 }
-.wsp-float:hover{transform:translateY(-3px) scale(1.05);}
+.wsp-float:hover{transform:translateY(-5px) scale(1.12);}
 .wsp-float svg{width:26px; height:26px;}
 
+/* ---------- "agenda una reunión" flotante (sólo en smartphone) ----------
+   En escritorio se mantiene oculto: el botón "Agenda una reunión" del
+   header sigue en su posición original ahí. Sólo aparece en la media
+   query móvil de más abajo, apilado JUSTO ENCIMA del botón de WhatsApp
+   flotante (que en móvil permanece visible, en su misma esquina). */
+.agenda-float{
+  display:none; position:fixed; right:26px; bottom:96px; z-index:70; width:56px; height:56px; border-radius:50%;
+  background:var(--ink); color:var(--paper); align-items:center; justify-content:center;
+  box-shadow:0 10px 26px rgba(0,0,0,.28); transition:transform .2s ease;
+}
+.agenda-float:hover{transform:translateY(-5px) scale(1.12);}
+.agenda-float svg{width:24px; height:24px;}
+
 /* ---------- responsive ---------- */
+/* Corte específico para "smartphone y tablet" (vertical u horizontal):
+   la imagen de "Nuestra historia" se ve más pequeña. Usa 1024px (no
+   980px) para cubrir también tablets en horizontal. Ver también la
+   compuerta correspondiente en js/main.js (sección 7). */
+@media (max-width: 1024px){
+  .about-media{width:60%;}
+}
 @media (max-width: 980px){
   .about-grid, .contact-grid, .booking-grid{grid-template-columns:1fr; gap:44px;}
   .service-row{grid-template-columns:100px 1fr;}
@@ -557,7 +591,6 @@ footer.site-footer{background:#57534D; color:rgba(250,249,246,.68); padding:64px
 }
 @media (max-width: 680px){
   .wrap{padding:0 20px;}
-  .nav-links{display:none;}
   header.site-nav{top:34px;}
   .hero-content{padding-top:90px; padding-bottom:96px;}
   section{padding:76px 0;}
@@ -570,6 +603,40 @@ footer.site-footer{background:#57534D; color:rgba(250,249,246,.68); padding:64px
   .service-row{grid-template-columns:1fr;}
   .service-row .num{font-size:3.2rem;}
   .value-row, .team-grid{grid-template-columns:1fr;}
-  .nav-cta .btn:first-child{display:none;}
   .footer-grid{grid-template-columns:1fr;}
+}
+
+/* Menú y botones flotantes: smartphone Y tablet, vertical u horizontal
+   (por eso 980px y no 680px — así también cubre tablets). En escritorio
+   (>980px) nada de este bloque aplica: header con sus dos botones
+   originales, sin hamburguesa, sin flotantes de Agenda. */
+@media (max-width: 980px){
+  /* El "Agenda una reunión" del header sale de la barra y pasa a flotar
+     apilado justo encima del botón de WhatsApp (que permanece visible,
+     en su misma esquina inferior) — ícono de agenda en negro, WhatsApp
+     verde debajo. */
+  .nav-cta{display:none;}
+  .agenda-float{display:flex;}
+
+  /* Ícono de hamburguesa visible; al tocarlo abre un panel flotante
+     pequeño y proporcional (no de pantalla completa) anclado bajo el
+     header, con todas las opciones del menú. Cada link resalta al
+     pasar el mouse o tocarlo. */
+  .nav-toggle{display:flex;}
+  .nav-links{
+    display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
+    gap:2px; position:fixed; top:78px; right:20px; z-index:90;
+    width:min(72vw, 260px); padding:14px;
+    background:rgba(23,21,18,.97); border-radius:14px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+    opacity:0; pointer-events:none; transform:translateY(-10px) scale(.97); transform-origin:top right;
+    transition:opacity .25s ease, transform .25s ease;
+  }
+  .nav-links.is-open{opacity:1; pointer-events:auto; transform:translateY(0) scale(1);}
+  .nav-links a{
+    color:var(--paper) !important; mix-blend-mode:normal !important;
+    font-size:.92rem; letter-spacing:.06em; padding:12px 10px; border-radius:8px;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .nav-links a:hover{background:rgba(250,249,246,.1); transform:translateX(3px);}
 }

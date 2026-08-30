@@ -21,12 +21,13 @@
       <span class="logo adaptive">ESTUDIO<b>ARQ</b></span>
       <span class="logo-sub adaptive">Arquitectura &amp; Construcción</span>
     </a>
-    <nav class="nav-links">
+    <nav class="nav-links" id="navLinks">
       <a href="index.html#servicios" class="adaptive">Servicios</a>
       <a href="portafolio.html" class="adaptive" data-page="portafolio.html">Portafolio</a>
       <a href="nosotros.html" class="adaptive" data-page="nosotros.html">Nosotros</a>
       <a href="contacto.html" class="adaptive" data-page="contacto.html">Contacto</a>
     </nav>
+    <button type="button" class="nav-toggle adaptive" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     <div class="nav-cta">
       <a href="https://wa.me/593990000000" target="_blank" rel="noopener" class="btn btn-adaptive btn-sweep wsp-header">
         <span class="btn-label">
@@ -49,6 +50,9 @@
         <p class="eyebrow">Proyectos</p>
       </div>
 
+      <!-- Mientras el header pasa sobre estas filas de imágenes, su texto
+           cambia a blanco (data-bg="dark"); al pasarlas, vuelve a gris. -->
+      <div data-bg="dark">
       <!-- Fila 1 (visible) -->
       <div class="pf-grid pf-row-group reveal">
         <div class="pf-tile">
@@ -243,6 +247,7 @@
       <div class="pf-more-wrap">
         <button type="button" id="pfMoreBtn" class="btn btn-adaptive btn-sweep"><span class="btn-label">Ver más</span></button>
       </div>
+      </div>
     </div>
   </section>
 
@@ -292,8 +297,13 @@
     <div class="footer-col">
       <p class="footer-heading">Síguenos</p>
       <div class="footer-social">
-        <a href="#" aria-label="LinkedIn" class="social-btn" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.13 2.07 2.07 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        <a href="https://www.linkedin.com/in/shuberthcordero/" aria-label="LinkedIn — Shuberth Cordero" class="social-link" target="_blank" rel="noopener">
+          <span class="social-btn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.13 2.07 2.07 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>
+          <span class="social-name">Shuberth Cordero</span>
+        </a>
+        <a href="https://www.linkedin.com/in/jorge-bravo-viteri-406aa070/" aria-label="LinkedIn — Jorge Bravo Viteri" class="social-link" target="_blank" rel="noopener">
+          <span class="social-btn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.13 2.07 2.07 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>
+          <span class="social-name">Jorge Bravo Viteri</span>
         </a>
       </div>
     </div>
@@ -306,6 +316,11 @@
 
 <a class="wsp-float" href="https://wa.me/593990000000?text=Hola%2C%20quiero%20consultar%20un%20proyecto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.28 1.18-1.77 1.24-.45.06-1.02.08-1.65-.1-.38-.11-.87-.28-1.5-.55-2.64-1.14-4.36-3.8-4.5-3.98-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.18.24-.26.53-.33.7-.33.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.13.29-.26.44-.13.15-.27.34-.39.46-.13.13-.26.27-.11.53.15.26.68 1.12 1.46 1.81 1 .89 1.85 1.17 2.11 1.3.26.13.41.11.56-.07.15-.18.64-.75.81-1.01.17-.26.34-.22.57-.13.24.09 1.5.71 1.76.84.26.13.43.19.5.3.06.11.06.62-.16 1.24z"/></svg>
+</a>
+
+
+<a class="agenda-float" href="agenda.html" aria-label="Agenda una reunión">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M8 17h2M14 14h2M14 17h2"/></svg>
 </a>
 
 <script src="js/main.js"></script>
