@@ -237,7 +237,26 @@
     const d = days[selectedDayIndex];
     const slots = buildSlots();
     const chosen = slots[selectedSlot];
-    bookingSuccessDetail.textContent = `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}, ${chosen.label} — te esperamos.`;
+    const dateLabel = `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`;
+
+    // Se envía la solicitud de reunión por correo a shuberth79@gmail.com
+    // (abre el cliente de correo del usuario) con el horario elegido y
+    // los datos del formulario.
+    const data = new FormData(bookingForm);
+    const subject = `Nueva reunión agendada — ${data.get('nombre') || 'Sitio web'}`;
+    const body = [
+      `Día: ${dateLabel}`,
+      `Horario: ${chosen.label} (40 min)`,
+      '',
+      `Nombre: ${data.get('nombre') || ''}`,
+      `Teléfono / WhatsApp: ${data.get('telefono') || ''}`,
+      `Email: ${data.get('email') || ''}`,
+      '',
+      `Mensaje:\n${data.get('mensaje') || ''}`,
+    ].join('\n');
+    window.location.href = `mailto:shuberth79@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    bookingSuccessDetail.textContent = `${dateLabel}, ${chosen.label} — te esperamos.`;
     document.getElementById('slotPanel').querySelector('#slotStep')?.remove();
     confirmStep.classList.remove('is-visible');
     confirmStep.style.display = 'none';
