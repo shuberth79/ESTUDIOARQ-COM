@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agenda una reunión — ESTUDIOARQ</title>
-<meta name="description" content="Agenda una reunión con ESTUDIOARQ. Elige el día y la hora que prefieras, franjas de 40 minutos desde las 14:30.">
-<meta name="robots" content="index, follow">
+<meta name="description" content="Agenda una reunión con ESTUDIOARQ. Elige la fecha y hora disponible para una consulta inicial de 30 minutos por Google Meet.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://www.estudioarq.com/agenda.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23171512'/%3E%3Ctext x='50' y='68' font-family='sans-serif' font-size='54' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,6 +40,7 @@
   </div>
 </header>
 
+<!-- Actualización agenda: conexión por detrás con Calendly, prueba local ----------(27/12/2026) -->
 <main>
   <section class="booking tight booking-first" data-bg="light">
     <div class="wrap booking-grid">
@@ -47,21 +48,22 @@
         <div class="rule"></div>
         <p class="eyebrow">Agenda una reunión</p>
         <h1 style="font-size:clamp(1.7rem, 2.8vw, 2.3rem); font-weight:200; margin-bottom:14px;">Elige el día y la hora que mejor te convenga</h1>
-        <p class="desc" style="color:var(--ink-soft); max-width:42ch; margin-bottom:30px;">Reuniones de 40 minutos, presenciales u online, para conversar sobre tu proyecto. Sin costo ni compromiso.</p>
+        <p class="desc" style="color:var(--ink-soft); max-width:42ch; margin-bottom:30px;">Reuniones de 30 minutos por Google Meet, para conversar sobre tu proyecto. Sin costo ni compromiso.</p>
         <div class="day-list" id="dayList"></div>
       </div>
 
       <div class="slot-panel reveal" id="slotPanel">
+        <p id="bookingStatus" class="sub" role="status" aria-live="polite" hidden></p>
         <div id="slotStep">
           <h2 id="slotDayTitle">Horarios disponibles</h2>
-          <p class="sub">Cada franja dura 40 minutos, desde las 14:30.</p>
+          <p class="sub">Cada franja dura 30 minutos, de 13:30 a 16:30 (hora de Ecuador).</p>
           <div class="slot-grid" id="slotGrid"></div>
           <button type="button" class="btn btn-solid" id="continueBtn" disabled>Continuar</button>
         </div>
 
         <div class="booking-confirm" id="confirmStep">
           <h2>Confirma tu reunión</h2>
-          <p class="sub">Te enviaremos la confirmación por email y WhatsApp.</p>
+          <p class="sub">Te enviaremos la confirmación por email.</p>
           <div class="booking-summary" id="bookingSummary"></div>
           <form id="bookingForm">
             <div class="form-row">
@@ -130,141 +132,98 @@
 
 <script src="js/main.js"></script>
 <script>
-  // ---------- Agenda: 5 franjas de 40 min desde las 14:30 ----------
-  const DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-  const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 
-  function buildSlots() {
-    const slots = [];
-    let start = 14 * 60 + 30; // 14:30 en minutos
-    for (let i = 0; i < 5; i++) {
-      const from = start + i * 40;
-      const to = from + 40;
-      const fmt = m => {
-        const h = Math.floor(m / 60), mi = m % 60;
-        return `${String(h).padStart(2,'0')}:${String(mi).padStart(2,'0')}`;
-      };
-      slots.push({ id: 'slot-' + i, label: `${fmt(from)} – ${fmt(to)}` });
-    }
-    return slots;
-  }
-
-  // Genera los próximos 6 días hábiles (lunes a sábado)
-  function buildDays() {
-    const days = [];
-    let d = new Date();
-    while (days.length < 6) {
-      d.setDate(d.getDate() + 1);
-      if (d.getDay() === 0) continue; // sin domingos
-      days.push(new Date(d));
-    }
-    return days;
-  }
-
-  const days = buildDays();
-  const dayList = document.getElementById('dayList');
-  const slotGrid = document.getElementById('slotGrid');
-  const slotDayTitle = document.getElementById('slotDayTitle');
-  const continueBtn = document.getElementById('continueBtn');
-  const slotStep = document.getElementById('slotStep');
-  const confirmStep = document.getElementById('confirmStep');
-  const bookingSummary = document.getElementById('bookingSummary');
-  const backBtn = document.getElementById('backBtn');
-  const bookingForm = document.getElementById('bookingForm');
-  const bookingSuccess = document.getElementById('bookingSuccess');
-  const bookingSuccessDetail = document.getElementById('bookingSuccessDetail');
-
-  let selectedDayIndex = 0;
-  let selectedSlot = null;
-
-  // Simula un par de franjas ya ocupadas por día, de forma determinista
-  function takenForDay(idx) {
-    const patterns = [[1], [], [0, 3], [2], [4], []];
-    return patterns[idx % patterns.length];
-  }
-
-  function renderDays() {
-    dayList.innerHTML = '';
-    days.forEach((d, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'day-btn' + (idx === selectedDayIndex ? ' is-active' : '');
-      btn.innerHTML = `<span class="d-name">${DIAS[d.getDay()]}</span><span class="d-date">${d.getDate()} ${MESES[d.getMonth()]}</span>`;
-      btn.addEventListener('click', () => { selectedDayIndex = idx; selectedSlot = null; renderDays(); renderSlots(); });
-      dayList.appendChild(btn);
+  // Actualización: disponibilidad y reservas por API de Calendly, sin widget ----------(27/12/2026)
+  // Los datos de acceso permanecen en el servidor; nunca en este HTML.
+  (() => {
+    const DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+    const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    const $ = id => document.getElementById(id);
+    const dayList = $('dayList'), slotGrid = $('slotGrid'), slotDayTitle = $('slotDayTitle');
+    const continueBtn = $('continueBtn'), slotStep = $('slotStep'), confirmStep = $('confirmStep');
+    const form = $('bookingForm'), backBtn = $('backBtn'), status = $('bookingStatus');
+    const submit = form.querySelector('[type=submit]');
+    const endpoint = '/api/agenda';
+    const dateKey = d => new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Guayaquil', year:'numeric', month:'2-digit', day:'2-digit'}).format(d);
+    const fmt = d => new Intl.DateTimeFormat('es-EC', {timeZone:'America/Guayaquil',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
+    const days = Array.from({length:6}, (_, i) => new Date(dateKey(new Date())+'T12:00:00-05:00').getTime() + (i+1)*86400000).map(t => new Date(t));
+    const labelDay = d => DIAS[d.getUTCDay()]+' '+d.getUTCDate()+' de '+MESES[d.getUTCMonth()];
+    const slots = d => Array.from({length:6}, (_,i) => {
+      const start = new Date(dateKey(d)+'T13:30:00-05:00').getTime()+i*1800000;
+      return {start:new Date(start).toISOString(), label:fmt(new Date(start))+' - '+fmt(new Date(start+1800000))};
     });
-  }
-
-  function renderSlots() {
-    const d = days[selectedDayIndex];
-    slotDayTitle.textContent = `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`;
-    const slots = buildSlots();
-    const taken = takenForDay(selectedDayIndex);
-    slotGrid.innerHTML = '';
-    slots.forEach((s, i) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      const isTaken = taken.includes(i);
-      btn.className = 'slot-btn' + (isTaken ? ' is-taken' : '') + (selectedSlot === i ? ' is-selected' : '');
-      btn.textContent = s.label;
-      btn.disabled = isTaken;
-      btn.addEventListener('click', () => {
-        selectedSlot = i;
-        continueBtn.disabled = false;
-        renderSlots();
+    let selectedDay = 0, selected = null, available = new Set(), loaded = false, demo = false;
+    function msg(t) { status.textContent=t; status.hidden=!t; }
+    async function request(url, options) {
+      const r=await fetch(url, {cache:'no-store', ...options});
+      const data=await r.json().catch(()=>({}));
+      if (!r.ok) throw new Error(data.error || 'No se pudo conectar con la agenda.');
+      return data;
+    }
+    function renderDays() {
+      dayList.replaceChildren();
+      days.forEach((d,i)=>{
+        const b=document.createElement('button'); b.type='button';
+        b.className='day-btn'+(i===selectedDay?' is-active':'');
+        b.disabled=!loaded;
+        const n=document.createElement('span'); n.className='d-name'; n.textContent=DIAS[d.getUTCDay()];
+        const v=document.createElement('span'); v.className='d-date'; v.textContent=d.getUTCDate()+' '+MESES[d.getUTCMonth()];
+        b.append(n,v); b.onclick=()=>{selectedDay=i;selected=null;renderDays();renderSlots();};
+        dayList.append(b);
       });
-      slotGrid.appendChild(btn);
+    }
+    function renderSlots() {
+      slotDayTitle.textContent=labelDay(days[selectedDay]);
+      slotGrid.replaceChildren();
+      for(const s of slots(days[selectedDay])){
+        const b=document.createElement('button'); b.type='button';
+        const taken=!loaded||!available.has(s.start);
+        b.className='slot-btn'+(taken?' is-taken':'')+(selected?.start===s.start?' is-selected':'');
+        b.textContent=s.label; b.disabled=taken; b.title=!loaded?'Sin disponibilidad confirmada':taken?'No disponible':'Disponible';
+        b.onclick=()=>{selected=s;renderSlots();};
+        slotGrid.append(b);
+      }
+      continueBtn.disabled=!loaded||!selected||!available.has(selected.start);
+    }
+    async function refresh() {
+      loaded=false; selected=null; renderDays();renderSlots();
+      msg('Consultando horarios disponibles…');
+      try {
+        const d=await request(endpoint+'?start='+dateKey(days[0])+'&end='+dateKey(days[days.length-1]));
+        if(!Array.isArray(d.available)) throw new Error('Respuesta de disponibilidad no válida.');
+        available=new Set(d.available.map(t=>new Date(t).toISOString()));
+        demo=d.demo===true; loaded=true; msg(demo?'Modo de prueba local: las reservas son simuladas y no se envían.':'');
+      } catch(e) { available.clear();msg('No se pudo consultar la agenda. '+(e.message||'')+' Inténtalo más tarde.'); }
+      renderDays();renderSlots();
+    }
+    continueBtn.onclick=()=>{
+      if(!selected||!available.has(selected.start)) return;
+      $('bookingSummary').textContent=labelDay(days[selectedDay])+' · '+selected.label+' (30 min, Ecuador)';
+      slotStep.style.display='none';confirmStep.classList.add('is-visible');dayList.querySelectorAll('button').forEach(b=>b.disabled=true);
+      msg(demo?'Modo de prueba local: no se enviarán invitaciones.':'');
+    };
+    backBtn.onclick=()=>{confirmStep.classList.remove('is-visible');slotStep.style.display='block';refresh();};
+    form.addEventListener('submit',async e=>{
+      e.preventDefault(); if(!selected||submit.disabled)return;
+      submit.disabled=true;backBtn.disabled=true;msg('Comprobando y registrando la reunión…');
+      const chosen=selected, day=days[selectedDay], data=Object.fromEntries(new FormData(form));
+      try {
+        const r=await request(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,start:chosen.start,timezone:'America/Guayaquil'})});
+        if(r.confirmed!==true)throw new Error('No se ha recibido confirmación de la reserva.');
+        confirmStep.classList.remove('is-visible');
+        $('bookingSuccess').style.display='block';
+        $('bookingSuccess').querySelector('p').textContent=r.demo?'Prueba completada':'Reunión agendada';
+        $('bookingSuccessDetail').textContent=labelDay(day)+' · '+chosen.label+' (hora Ecuador). '+(r.demo?'Reserva simulada; no se ha enviado ninguna invitación.':'Recibirás la confirmación por correo electrónico.');
+        dayList.querySelectorAll('button').forEach(b=>b.disabled=true);
+        msg('');
+      } catch(e) {
+        confirmStep.classList.remove('is-visible');slotStep.style.display='block';
+        await refresh();msg(e.message+' Selecciona de nuevo un horario si procede.');
+      } finally {submit.disabled=false;backBtn.disabled=false;}
     });
-    continueBtn.disabled = selectedSlot === null;
-  }
+    refresh();
+  })();
 
-  continueBtn.addEventListener('click', () => {
-    const d = days[selectedDayIndex];
-    const slots = buildSlots();
-    const chosen = slots[selectedSlot];
-    bookingSummary.innerHTML = `<b>${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}</b><br>${chosen.label} (40 min)`;
-    slotStep.style.display = 'none';
-    confirmStep.classList.add('is-visible');
-  });
-
-  backBtn.addEventListener('click', () => {
-    confirmStep.classList.remove('is-visible');
-    slotStep.style.display = 'block';
-  });
-
-  bookingForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const d = days[selectedDayIndex];
-    const slots = buildSlots();
-    const chosen = slots[selectedSlot];
-    const dateLabel = `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`;
-
-    // Se envía la solicitud de reunión por correo a shuberth79@gmail.com
-    // (abre el cliente de correo del usuario) con el horario elegido y
-    // los datos del formulario.
-    const data = new FormData(bookingForm);
-    const subject = `Nueva reunión agendada — ${data.get('nombre') || 'Sitio web'}`;
-    const body = [
-      `Día: ${dateLabel}`,
-      `Horario: ${chosen.label} (40 min)`,
-      '',
-      `Nombre: ${data.get('nombre') || ''}`,
-      `Teléfono / WhatsApp: ${data.get('telefono') || ''}`,
-      `Email: ${data.get('email') || ''}`,
-      '',
-      `Mensaje:\n${data.get('mensaje') || ''}`,
-    ].join('\n');
-    window.location.href = `mailto:shuberth79@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    bookingSuccessDetail.textContent = `${dateLabel}, ${chosen.label} — te esperamos.`;
-    document.getElementById('slotPanel').querySelector('#slotStep')?.remove();
-    confirmStep.classList.remove('is-visible');
-    confirmStep.style.display = 'none';
-    bookingSuccess.style.display = 'block';
-  });
-
-  renderDays();
-  renderSlots();
 </script>
 </body>
 </html>
