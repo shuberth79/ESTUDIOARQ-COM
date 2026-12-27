@@ -156,22 +156,18 @@ document.addEventListener('DOMContentLoaded', function () {
   // ============ 7. "NUESTRA HISTORIA": imagen — zoom in + desplazamiento ============
   // La imagen se desplaza levemente hacia la derecha (recortada por el
   // overflow:hidden del contenedor, así nunca se monta sobre el texto) y
-  // aplica el efecto de salida enfoque→desenfoque + zoom in a medida que
-  // se acerca la sección "Equipo".
-  //
-  // En TODOS los dispositivos (escritorio, smartphone y tablet) el
-  // efecto queda "cerrado" hasta que se haya visto por completo el
-  // último texto de la sección — la tarjeta "03 Sostenibilidad" — recién
-  // ahí se activa, y lo hace enseguida (ver makeGate en la sección 12).
+  // aplica el efecto de salida enfoque→desenfoque + zoom in, activado
+  // enseguida, a medida que se acerca la sección "Equipo". Las tarjetas
+  // "Rigor técnico / Transparencia / Sostenibilidad" ya no viven aquí
+  // (se movieron al hero de "Nosotros", ver sección 12), así que esta
+  // sección no necesita ninguna compuerta.
   const aboutMediaImg = document.querySelector('.about-media img');
   const historiaNextSection = document.getElementById('panelEquipo');
-  const historiaLastValue = document.querySelector('.value-row .value-card:last-child');
   if (aboutMediaImg && historiaNextSection) {
-    const historiaImgGateOpen = makeGate(historiaLastValue, true);
     let tickingHistoriaImg = false;
     function updateHistoriaImg() {
       const vh = window.innerHeight || document.documentElement.clientHeight;
-      const out = historiaImgGateOpen(vh) ? eased(scrollProgress(historiaNextSection, vh), 0.05) : 0;
+      const out = eased(scrollProgress(historiaNextSection, vh), 0.05);
       const translateX = out * 46; // hacia la derecha
       const scale = 1 + out * 0.16; // zoom in
       aboutMediaImg.style.opacity = String(Math.max(1 - out * 1.1, 0));
@@ -276,13 +272,33 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ============ 10. FORMULARIO DE CONTACTO ============
-  // Formulario de leads (contacto) — página estática, sin backend propio.
+  // Actualización envío de formulario mediante Formspree ----------(27/12/2026)
   const form = document.getElementById('leadForm');
   if (form) {
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
-      document.getElementById('formFields').style.display = 'none';
-      document.getElementById('formSuccess').style.display = 'block';
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+
+        if (!response.ok) {
+          throw new Error('Error al enviar el formulario');
+        }
+
+        form.reset();
+        document.getElementById('formFields').style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+      } catch (error) {
+        alert('No se pudo enviar el mensaje. Inténtalo nuevamente.');
+      } finally {
+        button.disabled = false;
+      }
     });
   }
 
@@ -456,24 +472,24 @@ document.addEventListener('DOMContentLoaded', function () {
   const panelEquipo = document.getElementById('panelEquipo');
   if (panelNosotros && panelHistoria) {
     // "Nosotros": enfoque→desenfoque + zoom in, se activa enseguida al
-    // empezar a hacer scroll (umbral muy bajo).
+    // empezar a hacer scroll (umbral muy bajo). Esto incluye las tarjetas
+    // "Rigor técnico / Transparencia / Sostenibilidad", que viven aquí
+    // (dentro de .sticky-panel-content) y por lo tanto heredan el mismo
+    // efecto de salida sin necesitar cableado propio.
     wireOutgoingZoomIn(panelNosotros.querySelector('.sticky-panel-content'), panelHistoria, 0.05);
   }
   if (panelHistoria) {
     // "Nuestra historia": el panel completo (imagen + texto) hace su
     // entrada de desenfoque→enfoque + zoom out al subir, y se desvanece
-    // cuando "Equipo" lo cubre — pero esa salida no se activa hasta ver
-    // por completo la tarjeta "03 Sostenibilidad" (en TODOS los
-    // dispositivos), para no cubrir contenido que aún no se ha leído.
+    // cuando "Equipo" lo cubre.
     const historiaContent = panelHistoria.querySelector('.sticky-panel-content');
-    const historiaLastValueForPanel = panelHistoria.querySelector('.value-row .value-card:last-child');
-    wirePanelTransition(historiaContent, panelHistoria, panelEquipo, 0.6, historiaLastValueForPanel, true);
+    wirePanelTransition(historiaContent, panelHistoria, panelEquipo, 0.6);
 
     // Además, el texto (independiente de la imagen, que tiene su propio
     // efecto de zoom + desplazamiento) suma un efecto de salida propio:
-    // enfoque→desenfoque + zoom in, con la misma compuerta.
+    // enfoque→desenfoque + zoom in, activado enseguida.
     const aboutText = panelHistoria.querySelector('.about-text');
-    if (aboutText) wireOutgoingZoomIn(aboutText, panelEquipo, 0.05, historiaLastValueForPanel, true);
+    if (aboutText) wireOutgoingZoomIn(aboutText, panelEquipo, 0.05);
   }
   if (panelEquipo) {
     // "Equipo": misma entrada de desenfoque→enfoque + zoom out al subir.
