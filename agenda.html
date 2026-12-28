@@ -40,7 +40,7 @@
   </div>
 </header>
 
-<!-- Actualización agenda: conexión por detrás con Calendly, prueba local ----------(27/12/2026) -->
+<!-- Actualización agenda: conexión por detrás con Google Calendar mediante Apps Script, prueba local ----------(27/12/2026) -->
 <main>
   <section class="booking tight booking-first" data-bg="light">
     <div class="wrap booking-grid">
@@ -63,7 +63,7 @@
 
         <div class="booking-confirm" id="confirmStep">
           <h2>Confirma tu reunión</h2>
-          <p class="sub">Te enviaremos la confirmación por email.</p>
+          <p class="sub">Te enviaremos un enlace por email para confirmar tu reunión.</p>
           <div class="booking-summary" id="bookingSummary"></div>
           <form id="bookingForm">
             <div class="form-row">
@@ -72,9 +72,9 @@
             </div>
             <div class="field"><label for="bEmail">Email</label><input id="bEmail" name="email" type="email" required placeholder="tu@email.com"></div>
             <div class="field"><label for="bMensaje">¿De qué quieres hablar?</label><textarea id="bMensaje" name="mensaje" placeholder="Construcción, consultoría, asesoría, ArchViz..."></textarea></div>
-            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <!-- Campo señuelo antispam (oculto, no altera el diseño) ----------(28/12/2026) --><div hidden aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><div style="display:flex; gap:12px; flex-wrap:wrap;">
               <button type="button" class="btn btn-outline-dark" id="backBtn" style="flex:0 0 auto;">Volver</button>
-              <button type="submit" class="btn btn-solid" style="flex:1;">Confirmar reunión</button>
+              <button type="submit" class="btn btn-solid" style="flex:1;">Solicitar reunión</button>
             </div>
           </form>
         </div>
@@ -133,8 +133,8 @@
 <script src="js/main.js"></script>
 <script>
 
-  // Actualización: disponibilidad y reservas por API de Calendly, sin widget ----------(27/12/2026)
-  // Los datos de acceso permanecen en el servidor; nunca en este HTML.
+  // Actualización: disponibilidad y reservas por Google Calendar mediante Apps Script, sin widget ----------(28/12/2026)
+  // El calendario permanece privado; esta URL de consulta no contiene credenciales. ----------(28/12/2026)
   (() => {
     const DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
     const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -143,7 +143,7 @@
     const continueBtn = $('continueBtn'), slotStep = $('slotStep'), confirmStep = $('confirmStep');
     const form = $('bookingForm'), backBtn = $('backBtn'), status = $('bookingStatus');
     const submit = form.querySelector('[type=submit]');
-    const endpoint = '/api/agenda';
+    const endpoint = 'https://script.google.com/macros/s/AKfycbwrvqR_AnBEbXvERJ0Jl6IvDiMqDEwXQsL94C22Fs-fiDGNzRU9v1lluvOvytPQLVWD/exec'; // Conexión con la aplicación web de Google Apps Script ----------(28/12/2026)
     const dateKey = d => new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Guayaquil', year:'numeric', month:'2-digit', day:'2-digit'}).format(d);
     const fmt = d => new Intl.DateTimeFormat('es-EC', {timeZone:'America/Guayaquil',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
     const days = Array.from({length:6}, (_, i) => new Date(dateKey(new Date())+'T12:00:00-05:00').getTime() + (i+1)*86400000).map(t => new Date(t));
@@ -152,12 +152,12 @@
       const start = new Date(dateKey(d)+'T13:30:00-05:00').getTime()+i*1800000;
       return {start:new Date(start).toISOString(), label:fmt(new Date(start))+' - '+fmt(new Date(start+1800000))};
     });
-    let selectedDay = 0, selected = null, available = new Set(), loaded = false, demo = false;
+    let selectedDay = 0, selected = null, available = new Set(), loaded = false, demo = false, bookingEnabled = false, nonce = ''; // Estado y autorización temporal de la agenda ----------(28/12/2026)
     function msg(t) { status.textContent=t; status.hidden=!t; }
-    async function request(url, options) {
-      const r=await fetch(url, {cache:'no-store', ...options});
+    async function request(url, options) { // Comunicación y validación de respuesta de Google ----------(28/12/2026)
+      const r=await fetch(url, {cache:'no-store', credentials:'omit', ...options});
       const data=await r.json().catch(()=>({}));
-      if (!r.ok) throw new Error(data.error || 'No se pudo conectar con la agenda.');
+      if (!r.ok || data.ok !== true) throw new Error(data.error || 'No se pudo conectar con la agenda.');
       return data;
     }
     function renderDays() {
@@ -183,42 +183,42 @@
         b.onclick=()=>{selected=s;renderSlots();};
         slotGrid.append(b);
       }
-      continueBtn.disabled=!loaded||!selected||!available.has(selected.start);
+      continueBtn.disabled=!loaded||!bookingEnabled||!selected||!available.has(selected.start); // Bloqueo seguro mientras las reservas estén desactivadas ----------(28/12/2026)
     }
-    async function refresh() {
-      loaded=false; selected=null; renderDays();renderSlots();
+    async function refresh() { // Disponibilidad real y estado de reservas de Google Calendar ----------(28/12/2026)
+      loaded=false; bookingEnabled=false; nonce=''; selected=null; renderDays();renderSlots();
       msg('Consultando horarios disponibles…');
       try {
         const d=await request(endpoint+'?start='+dateKey(days[0])+'&end='+dateKey(days[days.length-1]));
         if(!Array.isArray(d.available)) throw new Error('Respuesta de disponibilidad no válida.');
         available=new Set(d.available.map(t=>new Date(t).toISOString()));
-        demo=d.demo===true; loaded=true; msg(demo?'Modo de prueba local: las reservas son simuladas y no se envían.':'');
+        demo=d.demo===true; bookingEnabled=d.bookingEnabled===true; nonce=typeof d.nonce==='string'?d.nonce:''; loaded=true; msg(bookingEnabled?'':'Consulta de horarios activa. Las reservas aún están desactivadas.');
       } catch(e) { available.clear();msg('No se pudo consultar la agenda. '+(e.message||'')+' Inténtalo más tarde.'); }
       renderDays();renderSlots();
     }
     continueBtn.onclick=()=>{
-      if(!selected||!available.has(selected.start)) return;
+      if(!bookingEnabled||!selected||!available.has(selected.start)) return; // No iniciar una reserva desactivada ----------(28/12/2026)
       $('bookingSummary').textContent=labelDay(days[selectedDay])+' · '+selected.label+' (30 min, Ecuador)';
       slotStep.style.display='none';confirmStep.classList.add('is-visible');dayList.querySelectorAll('button').forEach(b=>b.disabled=true);
       msg(demo?'Modo de prueba local: no se enviarán invitaciones.':'');
     };
     backBtn.onclick=()=>{confirmStep.classList.remove('is-visible');slotStep.style.display='block';refresh();};
-    form.addEventListener('submit',async e=>{
-      e.preventDefault(); if(!selected||submit.disabled)return;
-      submit.disabled=true;backBtn.disabled=true;msg('Comprobando y registrando la reunión…');
+    form.addEventListener('submit',async e=>{ // Confirmación real por Google Calendar y control de respuesta ----------(28/12/2026)
+      e.preventDefault(); if(!bookingEnabled||!nonce||!selected||submit.disabled)return;
+      submit.disabled=true;backBtn.disabled=true;msg('Comprobando disponibilidad y enviando la solicitud…');
       const chosen=selected, day=days[selectedDay], data=Object.fromEntries(new FormData(form));
       try {
-        const r=await request(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,start:chosen.start,timezone:'America/Guayaquil'})});
-        if(r.confirmed!==true)throw new Error('No se ha recibido confirmación de la reserva.');
+        const r=await request(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...data,start:chosen.start,timezone:'America/Guayaquil',nonce})});
+        if(r.pending!==true&&r.confirmed!==true)throw new Error('No se ha recibido confirmación de la solicitud.'); // Distinguir solicitud de reserva confirmada ----------(28/12/2026)
         confirmStep.classList.remove('is-visible');
         $('bookingSuccess').style.display='block';
-        $('bookingSuccess').querySelector('p').textContent=r.demo?'Prueba completada':'Reunión agendada';
-        $('bookingSuccessDetail').textContent=labelDay(day)+' · '+chosen.label+' (hora Ecuador). '+(r.demo?'Reserva simulada; no se ha enviado ninguna invitación.':'Recibirás la confirmación por correo electrónico.');
+        $('bookingSuccess').querySelector('p').textContent=r.pending===true?'Solicitud enviada':r.demo?'Prueba completada':'Reunión agendada';
+        $('bookingSuccessDetail').textContent=labelDay(day)+' · '+chosen.label+' (hora Ecuador). '+(r.pending===true?'Revisa tu correo y confirma mediante el enlace en los próximos 15 minutos. La franja solo se reserva al confirmar.':r.demo?'Reserva simulada; no se ha enviado ninguna invitación.':'Recibirás la confirmación por correo electrónico.');
         dayList.querySelectorAll('button').forEach(b=>b.disabled=true);
         msg('');
       } catch(e) {
         confirmStep.classList.remove('is-visible');slotStep.style.display='block';
-        await refresh();msg(e.message+' Selecciona de nuevo un horario si procede.');
+        await refresh();msg(e.message+' Selecciona de nuevo un horario si procede.'); window.alert('No se confirmó la reunión: '+(e.message||'Error de conexión')); // Diagnóstico visible de reserva ----------(28/12/2026)
       } finally {submit.disabled=false;backBtn.disabled=false;}
     });
     refresh();
