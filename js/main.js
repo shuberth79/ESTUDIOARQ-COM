@@ -471,14 +471,40 @@ document.addEventListener('DOMContentLoaded', function () {
   const panelHistoria = document.getElementById('panelHistoria');
   const panelEquipo = document.getElementById('panelEquipo');
   if (panelNosotros && panelHistoria) {
-    // "Nosotros": enfoque→desenfoque + zoom in, se activa enseguida al
-    // empezar a hacer scroll (umbral muy bajo). Esto incluye las tarjetas
-    // "Rigor técnico / Transparencia / Sostenibilidad", que viven aquí
-    // (dentro de .sticky-panel-content) y por lo tanto heredan el mismo
-    // efecto de salida sin necesitar cableado propio.
-    wireOutgoingZoomIn(panelNosotros.querySelector('.sticky-panel-content'), panelHistoria, 0.05);
+    // "Nosotros": enfoque→desenfoque + zoom in al entrar "Nuestra historia".
+    // Las tarjetas de Rigor técnico / Transparencia / Sostenibilidad viven
+    // dentro de .sticky-panel-content y heredan el mismo efecto de salida.
+    // Actualización (28/12/2026): si el panel supera la altura de la ventana,
+    // se ajusta su posición sticky para permitir el desplazamiento completo
+    // de las tarjetas antes de que la sección siguiente las cubra.
+    // Se mantiene el umbral de salida en 0.05 y el espacio inferior del CSS.
+    
+    // Actualización: permitir leer las tarjetas antes del parallax ----------(28/12/2026)
+const ajustarAlturaNosotros = () => {
+  const alturaVentana = window.innerHeight;
+  const alturaPanel = panelNosotros.offsetHeight;
+  panelNosotros.style.top = Math.min(0, alturaVentana - alturaPanel) + 'px';
+};
+
+ajustarAlturaNosotros();
+window.addEventListener('resize', ajustarAlturaNosotros);
+const observadorNosotros = new ResizeObserver(ajustarAlturaNosotros);
+observadorNosotros.observe(panelNosotros);
+
+wireOutgoingZoomIn(panelNosotros.querySelector('.sticky-panel-content'), panelHistoria, 0.05);
   }
   if (panelHistoria) {
+    // Actualización: ajustar la posición sticky de
+    // Nuestra historia para mostrar todo el contenido antes del efecto Paralax y mostrar Equipo.-------(28/12/2026)
+    const ajustarAlturaHistoria = () => {
+      panelHistoria.style.top = Math.min(0, window.innerHeight - panelHistoria.offsetHeight) + 'px';
+    };
+    ajustarAlturaHistoria();
+    window.addEventListener('resize', ajustarAlturaHistoria);
+    const observadorHistoria = new ResizeObserver(ajustarAlturaHistoria);
+    observadorHistoria.observe(panelHistoria);
+    
+
     // "Nuestra historia": el panel completo (imagen + texto) hace su
     // entrada de desenfoque→enfoque + zoom out al subir, y se desvanece
     // cuando "Equipo" lo cubre.
@@ -487,7 +513,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Además, el texto (independiente de la imagen, que tiene su propio
     // efecto de zoom + desplazamiento) suma un efecto de salida propio:
-    // enfoque→desenfoque + zoom in, activado enseguida.
+    // enfoque→desenfoque + zoom in, activado enseguida posterior muestre todo el contenido.
     const aboutText = panelHistoria.querySelector('.about-text');
     if (aboutText) wireOutgoingZoomIn(aboutText, panelEquipo, 0.05);
   }
