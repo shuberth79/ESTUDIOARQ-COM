@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- RESUMEN DE ACTUALIZACION: sitemap inicial, cuatro URL indexables de ESTUDIOARQ en Vercel; agenda excluida por noindex - (28/12/2026) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://estudioarq-com.vercel.app/</loc>
+  </url>
+  <url>
+    <loc>https://estudioarq-com.vercel.app/nosotros.html</loc>
+  </url>
+  <url>
+    <loc>https://estudioarq-com.vercel.app/portafolio.html</loc>
+  </url>
+  <url>
+    <loc>https://estudioarq-com.vercel.app/contacto.html</loc>
+  </url>
+</urlset>

@@ -1,0 +1,4 @@
+# RESUMEN DE ACTUALIZACION: robots.txt inicial, permite rastreo web y declara sitemap.xml de ESTUDIOARQ -------- (28/12/2026)
+User-agent: *
+Allow: /
+Sitemap: https://estudioarq-com.vercel.app/sitemap.xml
