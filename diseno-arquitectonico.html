@@ -12,7 +12,7 @@
   <meta property="og:title" content="Diseño arquitectónico en Guayaquil y Samborondón | ESTUDIOARQ">
   <meta property="og:description" content="Arquitectura de viviendas y espacios comerciales. Del concepto a una propuesta de diseño clara y coherente con tu proyecto.">
   <meta property="og:url" content="https://estudioarq-com.vercel.app/diseno-arquitectonico.html">
-  <meta property="og:image" content="https://estudioarq-com.vercel.app/assets/obras/obra-08.jpg">
+  <meta property="og:image" content="https://estudioarq-com.vercel.app/assets/hero/diseno-arquitectonico/01-maldini.jpg">
   <meta property="og:locale" content="es_EC">
   <script type="application/ld+json">
   {
@@ -144,11 +144,16 @@
       .da-page .da-card {padding:24px 14px;}
     }
     @media(max-width:680px) {
-      .da-page .da-hero {min-height:90svh;padding:105px 0 48px;align-items:center;}
-      .da-page .da-hero::after {background:linear-gradient(90deg,rgba(17,15,12,.83),rgba(17,15,12,.36)),linear-gradient(0deg,rgba(17,15,12,.66),transparent 70%);}
-      .da-page .da-hero .page-hero-bg img {object-position:62% center;}
+      /* Actualizacion: encuadre del portico de Residencia Maldini y texto a plomo a la derecha solo en movil -------- (29/12/2026) */
+      .da-page .da-hero {min-height:90svh;padding:105px 0 48px;align-items:flex-end;}
+      .da-page .da-hero::after {background:linear-gradient(270deg,rgba(17,15,12,.59),rgba(17,15,12,.08)),linear-gradient(0deg,rgba(17,15,12,.86) 0%,rgba(17,15,12,.60) 42%,transparent 78%);}
+      .da-page .da-hero .page-hero-bg img {object-position:44% center;}
+      .da-page .da-hero .da-hero-copy {text-align:right;}
+      .da-page .da-hero .da-hero-copy .rule,.da-page .da-hero .da-hero-copy h1,.da-page .da-hero .da-hero-copy .desc {margin-left:auto;margin-right:0;}
+      .da-page .da-hero .da-hero-copy .hover-zoom {transform-origin:right top;}
+      .da-page .da-hero .hero-actions {justify-content:flex-end;}
       .da-page .da-hero .hero-actions .btn {padding:15px 20px;letter-spacing:.11em;font-size:.7rem;}
-      .da-page .da-hero .da-caption {flex-direction:column;gap:5px;margin-top:26px;}
+      .da-page .da-hero .da-caption {flex-direction:column;gap:5px;margin-top:26px;text-align:right;}
       .da-page .da-split,.da-page .da-gridthree {grid-template-columns:1fr;}
       .da-page .da-gridthree {gap:27px;}
       .da-page .da-card {padding:24px 0;}
@@ -176,6 +181,28 @@
       .da-page .da-sub .da-card.is-visible:hover p{transform:translateX(4px);}
       .da-page .da-sub .da-card.is-visible:hover::after{transform:scaleX(1);}
     }
+    /* Actualizacion: efectos tactiles de Servicios en las tres tarjetas y cuatro etapas; solo movil -------- (29/12/2026) */
+    @media (max-width:680px), (max-width:980px) and (pointer:coarse){
+      .da-page .da-sub .da-card:hover{transform:none;background:transparent;}
+      .da-page .da-touch-active .da-touch-selected{z-index:2;filter:none;opacity:1;background:rgba(23,21,18,.035);}
+      .da-page .da-sub .da-gridthree.da-touch-active .da-card.da-touch-selected{background:var(--paper);}
+      .da-page .da-touch-active .da-touch-selected .da-number{color:rgba(23,21,18,.32);}
+      .da-page .da-touch-active .da-touch-selected::after{transform:scaleX(1);}
+      .da-page .da-card[role="button"]:focus-visible,.da-page .da-step[role="button"]:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+    }
+    @media (max-width:680px) and (prefers-reduced-motion:no-preference), (max-width:980px) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+      .da-page .da-touch-active .da-card.is-visible:not(.da-touch-selected),
+      .da-page .da-touch-active .da-step.is-visible:not(.da-touch-selected){transform:scale(.96);filter:blur(2.5px);opacity:.7;}
+      .da-page .da-touch-active .da-card.da-touch-selected,
+      .da-page .da-touch-active .da-step.da-touch-selected{transform:scale(1.015);}
+      .da-page .da-touch-active .da-touch-selected .da-number{transform:translateX(4px) scale(1.18);}
+      .da-page .da-touch-active .da-touch-selected h3{transform:translateX(4px) scale(1.035);}
+      .da-page .da-touch-active .da-touch-selected p{transform:translateX(4px);}
+    }
+    /* Actualizacion: zoom out de la imagen del hero en movil; 1.12 x .90 = 1.008, mantiene el parallax -------- (29/12/2026) */
+    @media (max-width:680px) and (prefers-reduced-motion:no-preference){
+      .da-page .da-hero.da-scroll-panel .page-hero-bg img{scale:.90;}
+    }
     /* Actualizacion: parallax de salida en capas, con umbral posterior a la lectura completa -------- (29/12/2026) */
     .da-page .da-scroll-panel{position:relative;isolation:isolate;}
     .da-page .da-scroll-panel.da-scroll-sticky{position:sticky;top:var(--da-sticky-top,0px);}
@@ -185,6 +212,34 @@
       .da-page .da-scroll-panel.da-scroll-sticky{position:relative;top:auto;}
       .da-page .da-scroll-content{filter:none!important;opacity:1!important;transform:none!important;}
       .da-page .da-sub .da-card,.da-page .da-sub .da-card *,.da-page .da-step,.da-page .da-step *{transition:none!important;}
+    }
+    /* Carrusel residencial propio: imagen completa y sin zoom inicial en todas las pantallas -------- (29/12/2026) */
+    .da-page .da-hero-carousel{position:absolute;inset:0;z-index:0;overflow:hidden;background:#292520;}
+    .da-page .da-hero-slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity 1.5s ease,visibility 1.5s;overflow:hidden;}
+    .da-page .da-hero-slide.is-active{opacity:1;visibility:visible;}
+    .da-page .da-hero-slide::before{content:"";position:absolute;inset:-22px;background:var(--da-image) center/cover no-repeat;filter:blur(16px) brightness(.53);}
+    .da-page .da-hero-slide img{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:center;transform:translateY(var(--da-hero-shift,0px));}
+    .da-page .da-hero::after{pointer-events:none;}
+    .da-page .da-hero-controls{position:absolute;z-index:3;bottom:25px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:8px;}
+    .da-page .da-hero-controls[hidden]{display:none!important;}
+    .da-page .da-hero-controls button{border:0;background:transparent;color:var(--paper);cursor:pointer;padding:0;min-width:28px;min-height:44px;display:grid;place-items:center;}
+    .da-page .da-hero-dot::before{content:"";display:block;width:18px;height:2px;background:rgba(250,249,246,.45);transition:width .3s ease,background .3s ease;}
+    .da-page .da-hero-dot[aria-current="true"]::before{width:28px;background:var(--paper);}
+    .da-page .da-hero-toggle{font-size:.82rem;}
+    .da-page .da-hero-controls button:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+    @media(max-width:680px){
+      /* Franja panoramica sin recorte y texto a plomo a la derecha -------- (29/12/2026) */
+      .da-page .da-hero{min-height:90svh;padding:105px 0 42px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;}
+      .da-page .da-hero-carousel{position:relative;inset:auto;flex:none;width:100%;aspect-ratio:16/9;min-height:0;}
+      .da-page .da-hero-slide::before{display:none;}
+      .da-page .da-hero-slide img{transform:none;}
+      .da-page .da-hero::after{display:none;}
+      .da-page .da-hero-controls{position:relative;left:auto;bottom:auto;transform:none;margin:0 auto 15px;flex:none;}
+      .da-page .da-hero .wrap{padding-top:10px;}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .da-page .da-hero-slide,.da-page .da-hero-dot::before{transition:none;}
+      .da-page .da-hero-slide img{transform:none;}
     }
   </style>
   <noscript><style>.da-page .reveal{opacity:1;transform:none;}</style></noscript>
@@ -217,7 +272,35 @@
 <main class="da-page" id="top">
   <!-- 01 Hero: imagen real del portafolio, parallax de página interna y llamadas a la acción -->
   <section class="page-hero da-hero" data-bg="dark" aria-labelledby="da-titulo">
-    <div class="page-hero-bg"><img src="assets/obras/obra-08.jpg" alt="Residencia Maldini en Plaza Lagos, Samborondón: pórtico neoclásico contemporáneo y ventanales altos" fetchpriority="high"></div>
+    <div class="da-hero-carousel" role="group" aria-label="Proyectos de vivienda">
+      <figure class="da-hero-slide is-active" style="--da-image:url('assets/hero/diseno-arquitectonico/01-maldini.jpg')" data-caption="Residencia Maldini · Plaza Lagos, Samborondón" aria-hidden="false">
+        <img src="assets/hero/diseno-arquitectonico/01-maldini.jpg" alt="Residencia Maldini en Plaza Lagos, Samborondón: pórtico neoclásico y ventanales altos" decoding="async" fetchpriority="high">
+      </figure>
+      <figure class="da-hero-slide" style="--da-image:url('assets/hero/diseno-arquitectonico/02-vivienda.jpg')" data-caption="Diseño residencial · Fachada contemporánea" aria-hidden="true">
+        <img src="assets/hero/diseno-arquitectonico/02-vivienda.jpg" alt="Vivienda contemporánea de dos plantas con ventanales de doble altura, jardín y garaje" decoding="async" fetchpriority="low">
+      </figure>
+      <figure class="da-hero-slide" style="--da-image:url('assets/hero/diseno-arquitectonico/03-vivienda.jpg')" data-caption="Diseño residencial · Fachada y jardín" aria-hidden="true">
+        <img src="assets/hero/diseno-arquitectonico/03-vivienda.jpg" alt="Vivienda de dos plantas con cubierta de tejas, revestimiento de piedra y jardín tropical" decoding="async" fetchpriority="low">
+      </figure>
+      <figure class="da-hero-slide" style="--da-image:url('assets/hero/diseno-arquitectonico/04-vivienda.jpg')" data-caption="Diseño residencial · Volúmenes contemporáneos" aria-hidden="true">
+        <img src="assets/hero/diseno-arquitectonico/04-vivienda.jpg" alt="Vivienda contemporánea de volúmenes minimalistas, acceso cubierto y fachada acristalada" decoding="async" fetchpriority="low">
+      </figure>
+      <figure class="da-hero-slide" style="--da-image:url('assets/hero/diseno-arquitectonico/05-vivienda.jpg')" data-caption="Diseño residencial · Arquitectura y paisaje" aria-hidden="true">
+        <img src="assets/hero/diseno-arquitectonico/05-vivienda.jpg" alt="Vivienda con cubierta inclinada de madera, ventanales y terraza exterior" decoding="async" fetchpriority="low">
+      </figure>
+      <figure class="da-hero-slide" style="--da-image:url('assets/hero/diseno-arquitectonico/06-monte-carlo.jpg')" data-caption="Monte Carlo · Vivienda costera" aria-hidden="true">
+        <img src="assets/hero/diseno-arquitectonico/06-monte-carlo.jpg" alt="Monte Carlo: vivienda costera con cubiertas de madera, terrazas y jardín al atardecer" decoding="async" fetchpriority="low">
+      </figure>
+    </div>
+    <div class="da-hero-controls" role="group" aria-label="Controles del carrusel" hidden>
+      <button type="button" class="da-hero-dot" aria-label="Ver proyecto 1: Residencia Maldini · Plaza Lagos, Samborondón" aria-current="true"></button>
+      <button type="button" class="da-hero-dot" aria-label="Ver proyecto 2: Diseño residencial · Fachada contemporánea" aria-current="false"></button>
+      <button type="button" class="da-hero-dot" aria-label="Ver proyecto 3: Diseño residencial · Fachada y jardín" aria-current="false"></button>
+      <button type="button" class="da-hero-dot" aria-label="Ver proyecto 4: Diseño residencial · Volúmenes contemporáneos" aria-current="false"></button>
+      <button type="button" class="da-hero-dot" aria-label="Ver proyecto 5: Diseño residencial · Arquitectura y paisaje" aria-current="false"></button>
+      <button type="button" class="da-hero-dot" aria-label="Ver proyecto 6: Monte Carlo · Vivienda costera" aria-current="false"></button>
+      <button type="button" class="da-hero-toggle" aria-label="Pausar carrusel">Ⅱ</button>
+    </div>
     <div class="wrap">
       <div class="da-hero-copy">
       <div class="rule"></div>
@@ -229,7 +312,7 @@
         <a href="#da-proyectos" class="btn btn-outline-light btn-sweep"><span class="btn-label">Ver proyectos</span></a>
       </div>
       </div>
-      <div class="da-caption"><span>ESTUDIOARQ · Diseño &amp; consultoría</span><span>Residencia Maldini · Plaza Lagos, Samborondón</span></div>
+      <div class="da-caption"><span>ESTUDIOARQ · Diseño &amp; consultoría</span><span id="da-hero-caption">Residencia Maldini · Plaza Lagos, Samborondón</span></div>
     </div>
   </section>
 
@@ -393,7 +476,9 @@
 (function(){
   'use strict';
   const page = document.querySelector('.da-page');
-  const media = window.matchMedia('(min-width: 681px) and (prefers-reduced-motion: no-preference)');
+  // Actualizacion: parallax de salida tambien en movil, respetando reduccion de movimiento -------- (29/12/2026)
+  const media = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  const mobile = window.matchMedia('(max-width: 680px)');
   if (!page) return;
   const panels = Array.from(page.querySelectorAll(':scope > section'));
   const contents = panels.map(panel => panel.querySelector(':scope > .wrap'));
@@ -441,8 +526,8 @@
       const amount=panels[i].contains(document.activeElement) ? 0 : outgoingProgress(rect,boxes[i+1].top,vh,stickyTop);
       if(amount<=0){resetContent(content);continue;}
       content.style.opacity=String(Math.max(0,1-amount*1.12));
-      content.style.filter='blur('+(amount*12).toFixed(2)+'px)';
-      content.style.transform='scale('+(1+amount*.10).toFixed(4)+')';
+      content.style.filter='blur('+(amount*(mobile.matches?8:12)).toFixed(2)+'px)';
+      content.style.transform='scale('+(1+amount*(mobile.matches?.06:.10)).toFixed(4)+')';
     }
   }
   function requestUpdate(){
@@ -474,6 +559,114 @@
   if(media.addEventListener) media.addEventListener('change',configure);
   else media.addListener(configure);
   configure();
+})();
+</script>
+<!-- Actualizacion local: seleccion tactil en Lo que disenamos y Como trabajamos, independiente de main.js -------- (29/12/2026) -->
+<script>
+(function(){
+  'use strict';
+  const page=document.querySelector('.da-page');
+  if(!page) return;
+  const touch=window.matchMedia('(max-width:680px), (max-width:980px) and (pointer:coarse)');
+  const groups=Array.from(page.querySelectorAll('.da-sub .da-gridthree,.da-process .da-steps'));
+  const items=group=>Array.from(group.querySelectorAll('.da-card,.da-step'));
+  function clear(group){
+    group.classList.remove('da-touch-active');
+    items(group).forEach(item=>{
+      item.classList.remove('da-touch-selected');
+      if(touch.matches) item.setAttribute('aria-pressed','false');
+    });
+  }
+  function select(item){
+    const group=item.closest('.da-gridthree,.da-steps');
+    if(!groups.includes(group)) return;
+    const wasSelected=item.classList.contains('da-touch-selected');
+    groups.forEach(clear);
+    if(wasSelected) return;
+    item.classList.add('is-visible','da-touch-selected');
+    item.setAttribute('aria-pressed','true');
+    group.classList.add('da-touch-active');
+  }
+  function configure(){
+    groups.forEach(group=>{
+      clear(group);
+      items(group).forEach(item=>{
+        if(touch.matches){
+          item.setAttribute('tabindex','0');
+          item.setAttribute('role','button');
+          item.setAttribute('aria-pressed','false');
+        }else{
+          ['tabindex','role','aria-pressed'].forEach(attr=>item.removeAttribute(attr));
+        }
+      });
+    });
+  }
+  // El clic nativo distingue un toque de un desplazamiento: no se bloquea el scroll.
+  document.addEventListener('click',event=>{
+    if(!touch.matches) return;
+    const item=event.target.closest('.da-sub .da-card,.da-process .da-step');
+    if(item){
+      select(item);
+      // El toque no debe retener foco y congelar el parallax de salida.
+      if(event.detail>0 && document.activeElement===item) item.blur();
+    }else groups.forEach(clear);
+  });
+  document.addEventListener('keydown',event=>{
+    if(!touch.matches) return;
+    if(event.key==='Escape'){groups.forEach(clear);return;}
+    const item=event.target.closest('.da-sub .da-card,.da-process .da-step');
+    if(item && (event.key==='Enter'||event.key===' ')){
+      event.preventDefault();
+      select(item);
+    }
+  });
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{if(!entry.isIntersecting) clear(entry.target);});
+    });
+    groups.forEach(group=>observer.observe(group));
+  }
+  if(touch.addEventListener) touch.addEventListener('change',configure);
+  else touch.addListener(configure);
+  configure();
+})();
+</script>
+<!-- Carrusel residencial: crossfade, control manual, pausa y parallax suave -------- (29/12/2026) -->
+<script>
+(function(){
+  'use strict';
+  const hero=document.querySelector('.da-page .da-hero');
+  if(!hero) return;
+  const carousel=hero.querySelector('.da-hero-carousel'),controls=hero.querySelector('.da-hero-controls');
+  const slides=Array.from(carousel.querySelectorAll('.da-hero-slide')),dots=Array.from(controls.querySelectorAll('.da-hero-dot'));
+  const toggle=controls.querySelector('.da-hero-toggle'),caption=hero.querySelector('#da-hero-caption');
+  if(slides.length<2 || slides.length!==dots.length) return;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),desktop=window.matchMedia('(min-width:681px)');
+  let current=0,timer=0,paused=reduced.matches,visible=true,frame=0;
+  function show(index){
+    index=(index+slides.length)%slides.length;
+    slides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===index);slide.setAttribute('aria-hidden',String(i!==index));dots[i].setAttribute('aria-current',String(i===index));});
+    current=index;caption.textContent=slides[index].dataset.caption;
+  }
+  function refresh(){
+    if(timer){clearInterval(timer);timer=0;}
+    toggle.textContent=paused?'▶':'Ⅱ';toggle.setAttribute('aria-label',paused?'Reproducir carrusel':'Pausar carrusel');
+    if(!paused && !document.hidden && visible)timer=setInterval(()=>show(current+1),6500);
+  }
+  dots.forEach((dot,index)=>dot.addEventListener('click',()=>{show(index);paused=true;refresh();}));
+  toggle.addEventListener('click',()=>{paused=!paused;refresh();});
+  document.addEventListener('visibilitychange',refresh);
+  function motionChanged(){if(reduced.matches)paused=true;refresh();requestShift();}
+  if(reduced.addEventListener)reduced.addEventListener('change',motionChanged);else reduced.addListener(motionChanged);
+  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;refresh();},{threshold:.15}).observe(hero);
+  function shift(){
+    frame=0;const rect=hero.getBoundingClientRect();
+    const offset=desktop.matches&&!reduced.matches?Math.min(24,Math.max(0,-rect.top)*.15):0;
+    carousel.style.setProperty('--da-hero-shift',offset+'px');
+  }
+  function requestShift(){if(!frame)frame=requestAnimationFrame(shift);}
+  window.addEventListener('scroll',requestShift,{passive:true});window.addEventListener('resize',requestShift,{passive:true});
+  controls.hidden=false;show(0);refresh();requestShift();
 })();
 </script>
 </body>
