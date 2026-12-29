@@ -1,0 +1,480 @@
+<!-- RESUMEN DE CREACIÓN: landing especializada Diseño Arquitectónico; SEO técnico propio, cabecera y pie existentes, estilos exclusivos y efectos compartidos. Prototipo local sin publicación -------- (29/12/2026) -->
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseño arquitectónico en Guayaquil y Samborondón | ESTUDIOARQ</title>
+  <meta name="description" content="Diseño arquitectónico de casas y espacios comerciales en Guayaquil, Samborondón y Daule. Anteproyecto, planos y visualización 3D con ESTUDIOARQ.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://estudioarq-com.vercel.app/diseno-arquitectonico.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Diseño arquitectónico en Guayaquil y Samborondón | ESTUDIOARQ">
+  <meta property="og:description" content="Arquitectura de viviendas y espacios comerciales. Del concepto a una propuesta de diseño clara y coherente con tu proyecto.">
+  <meta property="og:url" content="https://estudioarq-com.vercel.app/diseno-arquitectonico.html">
+  <meta property="og:image" content="https://estudioarq-com.vercel.app/assets/obras/obra-08.jpg">
+  <meta property="og:locale" content="es_EC">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Service",
+    "name":"Diseño arquitectónico",
+    "serviceType":"Diseño arquitectónico de viviendas y espacios comerciales",
+    "url":"https://estudioarq-com.vercel.app/diseno-arquitectonico.html",
+    "provider":{"@type":"Organization","name":"ESTUDIOARQ","url":"https://estudioarq-com.vercel.app/"},
+    "areaServed":[{"@type":"City","name":"Guayaquil"},{"@type":"City","name":"Samborondón"},{"@type":"City","name":"Daule"}]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23171512'/%3E%3Ctext x='50' y='68' font-family='sans-serif' font-size='54' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+  <!-- Estilos exclusivos del prototipo: no se modifica css/style.css ni js/main.js -------- (29/12/2026) -->
+  <style>
+    .da-page {overflow:clip;}
+    .da-page .da-hero {background:#292520; min-height:86svh; padding:150px 0 95px; align-items:flex-end;}
+    .da-page .da-hero .wrap {width:100%;}
+    .da-page .da-hero .page-hero-bg {opacity:1;}
+    .da-page .da-hero .page-hero-bg img {object-position: center 51%;}
+    /* Actualizacion: compensacion del zoom inicial del parallax (1.12 x .94 = 1.0528) para abrir el encuadre del portico -------- (29/12/2026) */
+    @media(min-width:981px) and (prefers-reduced-motion:no-preference){
+      .da-page .da-hero.da-scroll-panel .page-hero-bg img{scale:.94;}
+    }
+    .da-page .da-hero::after {background:linear-gradient(90deg,rgba(17,15,12,.91) 0%,rgba(17,15,12,.74) 33%,rgba(17,15,12,.22) 70%,rgba(17,15,12,.15)),linear-gradient(0deg,rgba(17,15,12,.69),transparent 42%);}
+    /* Actualizacion: misma escala tipografica del hero de index.html -------- (29/12/2026) */
+    .da-page .da-hero h1 {font-size:clamp(2.1rem, 4.8vw, 4rem);line-height:1.14;letter-spacing:.01em;max-width:17ch;margin-bottom:0;}
+    .da-page .da-hero .rule {margin-bottom:20px;}
+    .da-page .da-hero .desc {max-width:46ch;font-size:1.05rem;color:rgba(250,249,246,.85);margin:18px 0 28px;}
+    .da-page .da-hero .hero-actions {display:flex;flex-wrap:wrap;gap:16px;justify-content:flex-start;}
+    .da-page .da-hero .btn-outline-light {background:rgba(23,21,18,.25);}
+    /* Actualizacion: texto del hero a la derecha para liberar el portico de Residencia Maldini -------- (29/12/2026) */
+    @media(min-width:981px){
+      /* Actualizacion: todo el bloque a plomo con el margen derecho -------- (29/12/2026) */
+      .da-page .da-hero .da-hero-copy{width:50%;margin-left:auto;text-align:right;}
+      .da-page .da-hero .da-hero-copy .rule,.da-page .da-hero .da-hero-copy h1,.da-page .da-hero .da-hero-copy .desc{margin-left:auto;margin-right:0;}
+      .da-page .da-hero .da-hero-copy .hover-zoom{transform-origin:right top;}
+      .da-page .da-hero .da-hero-copy .hero-actions{justify-content:flex-end;}
+      .da-page .da-hero::after{background:linear-gradient(270deg,rgba(17,15,12,.91) 0%,rgba(17,15,12,.78) 28%,rgba(17,15,12,.32) 55%,rgba(17,15,12,.10) 78%,rgba(17,15,12,.06)),linear-gradient(0deg,rgba(17,15,12,.62),transparent 40%);}
+    }
+    .da-page .da-hero .da-caption {margin-top:42px;border-top:1px solid var(--line-on-dark);padding-top:14px;display:flex;justify-content:space-between;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase;max-width:100%;color:#e9e3da;}
+    .da-page .da-intro {background:var(--paper);}
+    .da-page .da-split {display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,96px);align-items:start;}
+    .da-page .da-split .section-head {margin:0;}
+    .da-page .da-split h2 {max-width:18ch;font-size:clamp(2rem,4vw,3.55rem);line-height:1.12;}
+    .da-page .da-copy p {font-size:1.1rem;line-height:1.72;color:var(--ink-soft);margin-bottom:18px;}
+    .da-page .da-sub {background:var(--paper-soft);position:relative;}
+    .da-page .da-gridthree {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
+    .da-page .da-card {padding:32px 26px 34px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);transition:transform .35s ease,background .35s ease;}
+    .da-page .da-card:hover {transform:translateY(-5px);background:var(--paper);}
+    .da-page .da-number {font-family:var(--num-font);font-weight:600;line-height:1;font-size:3.4rem;color:rgba(23,21,18,.19);display:block;margin-bottom:30px;}
+    .da-page .da-card h3 {font-size:1.55rem;line-height:1.25;margin-bottom:12px;}
+    .da-page .da-card p {color:var(--ink-soft);line-height:1.65;}
+    /* Actualizacion: gris de Nuestra historia y tarjetas compartidas de Portafolio/Obras destacadas -------- (29/12/2026) */
+    /* Actualizacion: gris original de Obras destacadas y galeria compacta en escritorio -------- (29/12/2026) */
+    .da-page .da-work{background:var(--footer-bg);color:var(--paper);}
+    .da-page .da-work .section-head h2{color:rgba(250,249,246,.92);}
+    .da-page .da-work .section-head .eyebrow,.da-page .da-work .section-head p.desc{color:rgba(250,249,246,.62);}
+    .da-page .da-work .section-head .rule{color:rgba(250,249,246,.5);}
+    /* Actualizacion: galeria incrementada 15% respecto al prototipo anterior -------- (29/12/2026) */
+    @media(min-width:981px){
+      .da-page .da-work .pf-grid{width:86.25%;margin-inline:auto;gap:17px;}
+      .da-page .da-work .pf-tile{height:397px;}
+      .da-page .da-work .pf-num{font-size:clamp(3.62rem,5.69vw,5.69rem);}
+      .da-page .da-work .pf-badge{top:16px;right:16px;}
+      .da-page .da-work .pf-arrow{top:16px;right:16px;width:32px;height:32px;}
+      .da-page .da-work .pf-info{padding:16px;}
+    }
+    @media(max-width:980px){
+      .da-page .da-work .pf-tile{height:300px;}
+    }
+    .da-page .da-work .pf-tile{min-width:0;cursor:pointer;display:block;}
+    .da-page .da-work .pf-num{pointer-events:none;}
+    .da-page .da-work .pf-info h3{color:var(--paper);}
+    .da-page .da-work .pf-cta{margin-top:0;}
+    /* Accesibilidad: la informacion permanece visible si no hay raton. */
+    @media(hover:none),(pointer:coarse){
+      .da-page .da-work .pf-desc{max-height:160px;opacity:1;filter:none;margin-bottom:12px;}
+      .da-page .da-work .pf-divider{opacity:1;margin-bottom:12px;}
+    }
+    .da-page .da-work .pf-tile:focus-visible .pf-desc{max-height:160px;opacity:1;filter:none;margin-bottom:12px;}
+    .da-page .da-work .pf-tile:focus-visible .pf-divider{opacity:1;margin-bottom:12px;}
+    .da-page .da-link {display:inline-flex;align-items:center;gap:12px;border-bottom:1px solid currentColor;padding-bottom:5px;margin-top:24px;letter-spacing:.11em;text-transform:uppercase;font-size:.76rem;font-weight:500;transition:gap .25s ease;}
+    .da-page .da-link:hover {gap:20px;}
+    .da-page .da-process {background:var(--paper-soft);}
+    .da-page .da-step {display:grid;grid-template-columns:100px minmax(0,1fr) minmax(0,1.2fr);gap:30px;align-items:center;border-top:1px solid var(--line);padding:26px 0;}
+    .da-page .da-step:last-child {border-bottom:1px solid var(--line);}
+    .da-page .da-step .da-number {font-size:clamp(2.6rem,6vw,4.6rem);margin:0;}
+    .da-page .da-step h3 {font-size:1.5rem;}
+    .da-page .da-step p {color:var(--ink-soft);font-size:1rem;}
+    /* Actualizacion: profundidad de campo en proceso, zoom in / zoom out,
+       desenfoque de filas vecinas y linea progresiva, estilo Servicios -------- (29/12/2026) */
+    .da-page .da-steps{position:relative;}
+    .da-page .da-steps .da-step{position:relative;transition:opacity .7s ease,filter .45s ease,transform .55s cubic-bezier(.22,1,.36,1),background .35s ease;}
+    .da-page .da-steps .da-step .da-number{transition:color .35s ease,transform .4s cubic-bezier(.22,1,.36,1);transform-origin:left center;}
+    .da-page .da-steps .da-step h3,.da-page .da-steps .da-step p{transition:transform .45s cubic-bezier(.22,1,.36,1);transform-origin:left center;}
+    .da-page .da-steps .da-step::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left center;transition:transform .6s cubic-bezier(.22,1,.36,1);pointer-events:none;}
+    @media (hover:hover) and (pointer:fine) and (min-width:981px) and (prefers-reduced-motion:no-preference) {
+      .da-page .da-steps:has(.da-step.is-visible:hover) .da-step.is-visible:not(:hover){transform:scale(.95);filter:blur(3px);opacity:.65;}
+      .da-page .da-steps .da-step.is-visible:hover{z-index:2;background:rgba(23,21,18,.035);filter:none;opacity:1;}
+      .da-page .da-steps .da-step.is-visible:hover .da-number{color:rgba(23,21,18,.32);transform:translateX(10px) scale(1.25);}
+      .da-page .da-steps .da-step.is-visible:hover h3{transform:translateX(10px) scale(1.06);}
+      .da-page .da-steps .da-step.is-visible:hover p{transform:translateX(8px);}
+      .da-page .da-steps .da-step.is-visible:hover::after{transform:scaleX(1);}
+    }
+    .da-page .da-note {font-size:.91rem;color:var(--ink-soft);margin-top:26px;}
+    .da-page .da-faq {background:var(--paper);}
+    .da-page .da-faq details {border-top:1px solid var(--line);padding:20px 0;}
+    .da-page .da-faq details:last-child {border-bottom:1px solid var(--line);}
+    .da-page .da-faq summary {list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;font-size:1.15rem;font-weight:400;cursor:pointer;}
+    .da-page .da-faq summary::-webkit-details-marker {display:none;}
+    .da-page .da-faq summary::after {content:'+';font-size:1.6rem;font-weight:200;line-height:1;}
+    .da-page .da-faq details[open] summary::after {content:'−';}
+    .da-page .da-faq details p {color:var(--ink-soft);margin-top:12px;max-width:65ch;}
+    .da-page .da-final {position:relative;overflow:hidden;text-align:center;background:var(--footer-bg);color:var(--paper);}
+    .da-page .da-final .rule {margin:0 auto 20px;}
+    .da-page .da-final .eyebrow,.da-page .da-final h2 {color:var(--paper);}
+    .da-page .da-final h2 {font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.15;max-width:24ch;margin:0 auto 18px;}
+    .da-page .da-final p.desc {max-width:56ch;margin:0 auto 28px;color:#e3ddd5;}
+    .da-page .da-final .hero-actions {display:flex;justify-content:center;flex-wrap:wrap;gap:12px;}
+    .da-page a:focus-visible,.da-page summary:focus-visible {outline:2px solid currentColor;outline-offset:5px;}
+    @media(max-width:980px) {
+      .da-page .da-hero {min-height:84svh;}
+      .da-page .da-gridthree {gap:14px;}
+      .da-page .da-card {padding:24px 14px;}
+    }
+    @media(max-width:680px) {
+      .da-page .da-hero {min-height:90svh;padding:105px 0 48px;align-items:center;}
+      .da-page .da-hero::after {background:linear-gradient(90deg,rgba(17,15,12,.83),rgba(17,15,12,.36)),linear-gradient(0deg,rgba(17,15,12,.66),transparent 70%);}
+      .da-page .da-hero .page-hero-bg img {object-position:62% center;}
+      .da-page .da-hero .hero-actions .btn {padding:15px 20px;letter-spacing:.11em;font-size:.7rem;}
+      .da-page .da-hero .da-caption {flex-direction:column;gap:5px;margin-top:26px;}
+      .da-page .da-split,.da-page .da-gridthree {grid-template-columns:1fr;}
+      .da-page .da-gridthree {gap:27px;}
+      .da-page .da-card {padding:24px 0;}
+      .da-page .da-number {font-size:2.8rem;margin-bottom:18px;}
+      .da-page .da-step {grid-template-columns:70px 1fr;gap:12px;}
+      .da-page .da-step p {grid-column:2;}
+      .da-page .da-step .da-number {font-size:2.8rem;align-self:start;}
+
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .da-page .reveal {opacity:1;transform:none;transition:none;}
+      .da-page .page-hero-bg img {transform:none!important;}
+      .da-page .da-card,.da-page .da-work .pf-tile,.da-page .da-work .pf-tile img,.da-page .da-work .pf-info *{transition:none!important;}
+    }
+    /* Actualizacion: efecto Servicios en Lo que disenamos: zoom in, zoom out, enfoque, desenfoque -------- (29/12/2026) */
+    .da-page .da-sub .da-card{position:relative;transition:opacity .7s ease,filter .45s ease,transform .55s cubic-bezier(.22,1,.36,1),background .35s ease;}
+    .da-page .da-sub .da-card .da-number{transform-origin:left center;transition:color .35s ease,transform .4s cubic-bezier(.22,1,.36,1);}
+    .da-page .da-sub .da-card h3,.da-page .da-sub .da-card p{transform-origin:left top;transition:transform .45s cubic-bezier(.22,1,.36,1);}
+    .da-page .da-sub .da-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left center;transition:transform .6s cubic-bezier(.22,1,.36,1);pointer-events:none;}
+    @media(hover:hover) and (pointer:fine) and (min-width:981px) and (prefers-reduced-motion:no-preference){
+      .da-page .da-sub .da-gridthree:has(.da-card.is-visible:hover) .da-card.is-visible:not(:hover){transform:scale(.95);filter:blur(3px);opacity:.65;}
+      .da-page .da-sub .da-card.is-visible:hover{z-index:2;transform:translateY(-5px) scale(1.025);background:var(--paper);filter:none;opacity:1;}
+      .da-page .da-sub .da-card.is-visible:hover .da-number{color:rgba(23,21,18,.32);transform:translateX(10px) scale(1.25);}
+      .da-page .da-sub .da-card.is-visible:hover h3{transform:translateX(4px) scale(1.045);}
+      .da-page .da-sub .da-card.is-visible:hover p{transform:translateX(4px);}
+      .da-page .da-sub .da-card.is-visible:hover::after{transform:scaleX(1);}
+    }
+    /* Actualizacion: parallax de salida en capas, con umbral posterior a la lectura completa -------- (29/12/2026) */
+    .da-page .da-scroll-panel{position:relative;isolation:isolate;}
+    .da-page .da-scroll-panel.da-scroll-sticky{position:sticky;top:var(--da-sticky-top,0px);}
+    .da-page .da-scroll-content{transform-origin:center center;}
+    .da-page .da-work{scroll-margin-top:78px;}
+    @media(prefers-reduced-motion:reduce){
+      .da-page .da-scroll-panel.da-scroll-sticky{position:relative;top:auto;}
+      .da-page .da-scroll-content{filter:none!important;opacity:1!important;transform:none!important;}
+      .da-page .da-sub .da-card,.da-page .da-sub .da-card *,.da-page .da-step,.da-page .da-step *{transition:none!important;}
+    }
+  </style>
+  <noscript><style>.da-page .reveal{opacity:1;transform:none;}</style></noscript>
+</head>
+<body>
+<header class="site-nav" id="siteNav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="logo-wrap">
+      <span class="logo adaptive">ESTUDIO<b>ARQ</b></span>
+      <span class="logo-sub adaptive">Arquitectura &amp; Construcción</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html#servicios" class="adaptive">Servicios</a>
+      <a href="portafolio.html" class="adaptive" data-page="portafolio.html">Portafolio</a>
+      <a href="nosotros.html" class="adaptive" data-page="nosotros.html">Nosotros</a>
+      <a href="contacto.html" class="adaptive" data-page="contacto.html">Contacto</a>
+    </nav>
+    <button type="button" class="nav-toggle adaptive" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <div class="nav-cta">
+      <a href="https://wa.me/34644190833" target="_blank" rel="noopener" class="btn btn-adaptive btn-sweep wsp-header">
+        <span class="btn-label">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.28 1.18-1.77 1.24-.45.06-1.02.08-1.65-.1-.38-.11-.87-.28-1.5-.55-2.64-1.14-4.36-3.8-4.5-3.98-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.18.24-.26.53-.33.7-.33.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.13.29-.26.44-.13.15-.27.34-.39.46-.13.13-.26.27-.11.53.15.26.68 1.12 1.46 1.81 1 .89 1.85 1.17 2.11 1.3.26.13.41.11.56-.07.15-.18.64-.75.81-1.01.17-.26.34-.22.57-.13.24.09 1.5.71 1.76.84.26.13.43.19.5.3.06.11.06.62-.16 1.24z"/></svg>
+          WhatsApp
+        </span>
+      </a>
+      <a href="agenda.html" class="btn btn-solid btn-sweep"><span class="btn-label">Agenda una reunión</span></a>
+    </div>
+  </div>
+</header>
+<main class="da-page" id="top">
+  <!-- 01 Hero: imagen real del portafolio, parallax de página interna y llamadas a la acción -->
+  <section class="page-hero da-hero" data-bg="dark" aria-labelledby="da-titulo">
+    <div class="page-hero-bg"><img src="assets/obras/obra-08.jpg" alt="Residencia Maldini en Plaza Lagos, Samborondón: pórtico neoclásico contemporáneo y ventanales altos" fetchpriority="high"></div>
+    <div class="wrap">
+      <div class="da-hero-copy">
+      <div class="rule"></div>
+      <p class="eyebrow">Consultoría · Arquitectura residencial y comercial</p>
+      <h1 id="da-titulo" class="hover-zoom">Diseño arquitectónico en Guayaquil y Samborondón</h1>
+      <p class="desc">Proyectamos viviendas y espacios comerciales que respondan a tu manera de vivir, al entorno y a tu inversión. Del concepto a una propuesta arquitectónica que puedas visualizar y entender.</p>
+      <div class="hero-actions">
+        <a href="agenda.html" class="btn btn-outline-light btn-sweep"><span class="btn-label">Agenda una reunión</span></a>
+        <a href="#da-proyectos" class="btn btn-outline-light btn-sweep"><span class="btn-label">Ver proyectos</span></a>
+      </div>
+      </div>
+      <div class="da-caption"><span>ESTUDIOARQ · Diseño &amp; consultoría</span><span>Residencia Maldini · Plaza Lagos, Samborondón</span></div>
+    </div>
+  </section>
+
+  <!-- 02 Introducción: propuesta de valor específica, no repetición del inicio -->
+  <section class="da-intro" data-bg="light">
+    <div class="wrap da-split">
+      <div class="section-head reveal"><div class="rule"></div><p class="eyebrow">Diseñar antes de construir</p><h2 class="hover-zoom">Cada espacio comienza con una decisión.</h2></div>
+      <div class="da-copy reveal">
+        <p>Un buen proyecto no empieza por elegir una fachada. Empieza por comprender el terreno, las necesidades del usuario, la luz, la ventilación y los espacios que realmente necesita.</p>
+        <p>ESTUDIOARQ integra arquitectura, sostenibilidad y visualización 3D para convertir esas decisiones en un diseño coherente. Trabajamos proyectos en Guayaquil, Samborondón, Daule y otras localidades de Ecuador según el alcance.</p>
+        <a href="nosotros.html" class="da-link">Conoce al equipo <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Alcance: tres familias de diseño; el encargo concreto define entregables -->
+  <section class="da-sub tight" data-bg="light">
+    <div class="wrap">
+      <div class="section-head reveal"><div class="rule"></div><p class="eyebrow">Lo que diseñamos</p><h2 class="hover-zoom">Arquitectura pensada para cada uso</h2><p class="desc">Soluciones adaptadas al lugar, al programa y a las prioridades de cada proyecto.</p></div>
+      <div class="da-gridthree">
+        <article class="da-card reveal"><span class="da-number" aria-hidden="true">01</span><h3>Diseño de viviendas</h3><p>Casas unifamiliares y residencias: distribución, relación interior-exterior, iluminación, fachada y posibilidades de adaptación al terreno.</p></article>
+        <article class="da-card reveal"><span class="da-number" aria-hidden="true">02</span><h3>Arquitectura comercial y corporativa</h3><p>Espacios de trabajo, oficinas y locales pensados para la actividad, la circulación de usuarios y la identidad de la empresa.</p></article>
+        <article class="da-card reveal"><span class="da-number" aria-hidden="true">03</span><h3>Remodelación y diseño interior</h3><p>Replanteamiento de espacios existentes, criterios de materialidad, iluminación y distribución para mejorar su funcionalidad y carácter.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Portafolio: imágenes y datos del portafolio existente sin declarar obra ejecutada -->
+  <section class="da-work" id="da-proyectos" data-bg="dark">
+    <div class="wrap">
+      <div class="section-head reveal"><div class="rule"></div><p class="eyebrow">Selección de proyectos</p><h2 class="hover-zoom">Del concepto a la arquitectura</h2><p class="desc">Una muestra de nuestro portafolio residencial y corporativo.</p></div>
+      <!-- Tarjetas originales de Obras destacadas: pf-grid y pf-tile, activacion sticky por mouse en main.js -------- (29/12/2026) -->
+      <div class="pf-grid reveal">
+        <a class="pf-tile" href="portafolio.html">
+          <span class="pf-num" aria-hidden="true">01</span>
+          <img src="assets/obras/obra-08.jpg" alt="Diseño de la Residencia Maldini con pórtico monumental y ventanales, Plaza Lagos, Samborondón" loading="lazy" decoding="async">
+          <span class="pf-badge">Residencial</span>
+          <span class="pf-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          <div class="pf-info">
+            <p class="pf-desc">Composición neoclásica contemporánea, área social a doble altura y transición hacia una galería exterior.</p>
+            <div class="pf-divider"></div>
+            <h3>Residencia Maldini</h3>
+            <span class="pf-location">Plaza Lagos · Samborondón</span>
+          </div>
+        </a>
+        <a class="pf-tile" href="portafolio.html">
+          <span class="pf-num" aria-hidden="true">02</span>
+          <img src="assets/obras/obra-01.jpg" alt="Monte Carlo, diseño de vivienda costera con madera, ventanales y área exterior en Bahía de Caráquez" loading="lazy" decoding="async">
+          <span class="pf-badge">Residencial</span>
+          <span class="pf-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          <div class="pf-info">
+            <p class="pf-desc">Arquitectura moderno-tropical con espacios abiertos y conexión visual entre la vivienda y el paisaje costero.</p>
+            <div class="pf-divider"></div>
+            <h3>Monte Carlo</h3>
+            <span class="pf-location">Bahía de Caráquez</span>
+          </div>
+        </a>
+        <a class="pf-tile" href="portafolio.html">
+          <span class="pf-num" aria-hidden="true">03</span>
+          <img src="assets/obras/obra-09.jpg" alt="Proyecto Papelesa, fachada corporativa contemporánea con aleros angulares y acceso acristalado en Guayaquil" loading="lazy" decoding="async">
+          <span class="pf-badge">Corporativo</span>
+          <span class="pf-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          <div class="pf-info">
+            <p class="pf-desc">Propuesta de carácter corporativo que integra áreas administrativas y un espacio comercial de atención al cliente.</p>
+            <div class="pf-divider"></div>
+            <h3>Papelesa</h3>
+            <span class="pf-location">Guayaquil</span>
+          </div>
+        </a>
+      </div>
+      <div class="pf-cta reveal"><a href="portafolio.html" class="btn btn-outline-light btn-sweep"><span class="btn-label">Explorar el portafolio completo</span></a></div>
+    </div>
+  </section>
+
+  <!-- 05 Proceso y entregables: numeración y divisiones inspiradas en Servicios -->
+  <section class="da-process tight" data-bg="light">
+    <div class="wrap">
+      <div class="section-head reveal"><div class="rule"></div><p class="eyebrow">Cómo trabajamos</p><h2 class="hover-zoom">De tus ideas al diseño</h2><p class="desc">Un recorrido claro, con decisiones que puedes revisar en cada etapa.</p></div>
+      <div class="da-steps">
+      <div class="da-step reveal"><span class="da-number" aria-hidden="true">01</span><h3>Escuchar y analizar</h3><p>Conversamos sobre el terreno, el uso, los espacios que necesitas y tu rango de inversión.</p></div>
+      <div class="da-step reveal"><span class="da-number" aria-hidden="true">02</span><h3>Anteproyecto</h3><p>Estudiamos alternativas de distribución, volumetría, relación con el entorno y orientación.</p></div>
+      <div class="da-step reveal"><span class="da-number" aria-hidden="true">03</span><h3>Visualización</h3><p>Representamos la propuesta mediante planos, modelos 3D y vistas que ayudan a comprender espacios y materiales.</p></div>
+      <div class="da-step reveal"><span class="da-number" aria-hidden="true">04</span><h3>Desarrollo técnico</h3><p>Definimos la documentación y la coordinación técnica necesaria según el alcance contratado.</p></div>
+      </div>
+      <p class="da-note">Los planos, imágenes, revisiones y trámites incluidos se acuerdan al definir el alcance del servicio.</p>
+    </div>
+  </section>
+
+  <!-- 06 Preguntas frecuentes reales: contenido visible para usuarios y buscadores -->
+  <section class="da-faq" data-bg="light">
+    <div class="wrap da-split">
+      <div class="section-head reveal"><div class="rule"></div><p class="eyebrow">Antes de empezar</p><h2 class="hover-zoom">Preguntas frecuentes</h2><p class="desc">Resuelve las primeras dudas sobre el diseño de tu proyecto.</p></div>
+      <div class="reveal">
+        <details><summary>¿Puedo contratar solo el diseño arquitectónico?</summary><p>Sí. Podemos definir un encargo centrado en el diseño, sin necesidad de contratar la construcción. El alcance se acuerda desde la primera reunión.</p></details>
+        <details><summary>¿Qué debo preparar para la primera reunión?</summary><p>Si dispones de ellos, comparte planos o medidas del terreno, ubicación, fotografías, necesidades de espacios, referencias y un presupuesto orientativo. No es imprescindible tener todo resuelto.</p></details>
+        <details><summary>¿Cómo se calcula el precio de un proyecto?</summary><p>Depende de la superficie, complejidad, etapa de desarrollo y entregables solicitados. Tras conocer el proyecto podemos definir un alcance y una cotización.</p></details>
+        <details><summary>¿Podemos revisar el diseño a distancia?</summary><p>Podemos realizar reuniones de diseño en línea y compartir material gráfico para revisar propuestas. Las visitas, mediciones o gestiones presenciales se coordinan según el proyecto.</p></details>
+        <details><summary>¿El diseño incluye planos para permisos y construcción?</summary><p>La documentación técnica y las gestiones se definen en la propuesta de servicios según el proyecto, la normativa aplicable y las especialidades necesarias.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 Conversión: agenda de reserva directa ya publicada -->
+  <section class="da-final" data-bg="dark">
+    <div class="wrap reveal">
+      <div class="rule"></div><p class="eyebrow">Hablemos de arquitectura</p>
+      <h2>¿Qué espacio quieres transformar en realidad?</h2>
+      <p class="desc">Cuéntanos qué estás imaginando. En una primera conversación podemos identificar el alcance y las siguientes decisiones de tu proyecto.</p>
+      <div class="hero-actions">
+        <a href="agenda.html" class="btn btn-outline-light btn-sweep"><span class="btn-label">Agenda una reunión</span></a>
+        <a href="contacto.html" class="btn btn-outline-light btn-sweep"><span class="btn-label">Solicita una cotización</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer" data-bg="dark">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">ESTUDIO<b>ARQ</b></a>
+      <p class="footer-desc">Transformamos ideas en espacios extraordinarios. Arquitectura de excelencia para Guayaquil - Ecuador | Barcelona - España</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Enlaces</p>
+      <a href="index.html#servicios">Servicios</a>
+      <a href="portafolio.html">Portafolio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Síguenos</p>
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/shuberthcordero/" aria-label="LinkedIn — Shuberth Cordero" class="social-link" target="_blank" rel="noopener">
+          <span class="social-btn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.13 2.07 2.07 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>
+          <span class="social-name">Shuberth Cordero</span>
+        </a>
+        <a href="https://www.linkedin.com/in/jorge-bravo-viteri-406aa070/" aria-label="LinkedIn — Jorge Bravo Viteri" class="social-link" target="_blank" rel="noopener">
+          <span class="social-btn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.13 2.07 2.07 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>
+          <span class="social-name">Jorge Bravo Viteri</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year"></span> EstudioARQ. Todos los derechos reservados.</span>
+    <span>Diseñado por Sinergia Medios Digitales</span>
+  </div>
+</footer>
+
+<a class="wsp-float" href="https://wa.me/34644190833?text=Hola%2C%20quiero%20consultar%20un%20proyecto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.28 1.18-1.77 1.24-.45.06-1.02.08-1.65-.1-.38-.11-.87-.28-1.5-.55-2.64-1.14-4.36-3.8-4.5-3.98-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.18.24-.26.53-.33.7-.33.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.13.29-.26.44-.13.15-.27.34-.39.46-.13.13-.26.27-.11.53.15.26.68 1.12 1.46 1.81 1 .89 1.85 1.17 2.11 1.3.26.13.41.11.56-.07.15-.18.64-.75.81-1.01.17-.26.34-.22.57-.13.24.09 1.5.71 1.76.84.26.13.43.19.5.3.06.11.06.62-.16 1.24z"/></svg>
+</a>
+
+
+<a class="agenda-float" href="agenda.html" aria-label="Agenda una reunión">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M8 17h2M14 14h2M14 17h2"/></svg>
+</a>
+
+<script src="js/main.js"></script>
+<!-- Actualizacion local: parallax/zoom in y blur progresivo solo tras ver el contenido del panel; sin modificar main.js -------- (29/12/2026) -->
+<script>
+(function(){
+  'use strict';
+  const page = document.querySelector('.da-page');
+  const media = window.matchMedia('(min-width: 681px) and (prefers-reduced-motion: no-preference)');
+  if (!page) return;
+  const panels = Array.from(page.querySelectorAll(':scope > section'));
+  const contents = panels.map(panel => panel.querySelector(':scope > .wrap'));
+  let frame = 0;
+  let enabled = false;
+
+  function resetContent(content){
+    if (!content) return;
+    content.style.removeProperty('filter');
+    content.style.removeProperty('opacity');
+    content.style.removeProperty('transform');
+  }
+  function measure(){
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    panels.forEach((panel,index) => {
+      // Si el contenido supera la altura de la ventana, se deja subir y leer
+      // completamente antes de fijar el panel. El ultimo panel no se fija.
+      const offset = Math.min(0,vh-panel.offsetHeight);
+      panel.style.setProperty('--da-sticky-top', offset + 'px');
+      panel.classList.toggle('da-scroll-sticky',enabled && index < panels.length-1);
+    });
+    requestUpdate();
+  }
+  function outgoingProgress(rect,nextTop,vh,stickyTop){
+    // No comienza mientras falte mostrar el pie del panel, ni antes de que
+    // el panel siguiente lo cubra realmente (umbral de solape de 8%).
+    if(rect.top>stickyTop+2 || rect.bottom>vh+2 || rect.bottom<=0) return 0;
+    const visible=Math.min(vh,rect.height);
+    if(visible<=0) return 0;
+    const covered=Math.max(0,rect.bottom-nextTop);
+    const start=visible*.08;
+    const end=visible*.70;
+    const t=Math.max(0,Math.min(1,(covered-start)/Math.max(1,end-start)));
+    return t*t*(3-2*t);
+  }
+  function update(){
+    frame=0;
+    if(!enabled) return;
+    const vh=window.innerHeight || document.documentElement.clientHeight;
+    const boxes=panels.map(panel=>panel.getBoundingClientRect());
+    for(let i=0;i<panels.length-1;i++){
+      const rect=boxes[i], content=contents[i];
+      if(!content) continue;
+      const stickyTop=Math.min(0,vh-panels[i].offsetHeight);
+      const amount=panels[i].contains(document.activeElement) ? 0 : outgoingProgress(rect,boxes[i+1].top,vh,stickyTop);
+      if(amount<=0){resetContent(content);continue;}
+      content.style.opacity=String(Math.max(0,1-amount*1.12));
+      content.style.filter='blur('+(amount*12).toFixed(2)+'px)';
+      content.style.transform='scale('+(1+amount*.10).toFixed(4)+')';
+    }
+  }
+  function requestUpdate(){
+    if(!frame) frame=requestAnimationFrame(update);
+  }
+  function configure(){
+    enabled=media.matches;
+    panels.forEach((panel,index)=>{
+      panel.classList.toggle('da-scroll-panel',enabled);
+      if(enabled) panel.style.zIndex=String(index+1);
+      else{
+        panel.classList.remove('da-scroll-sticky');
+        panel.style.removeProperty('z-index');
+        panel.style.removeProperty('--da-sticky-top');
+      }
+      if(contents[index]){
+        contents[index].classList.toggle('da-scroll-content',enabled);
+        resetContent(contents[index]);
+      }
+    });
+    if(enabled) measure();
+  }
+  window.addEventListener('scroll',requestUpdate,{passive:true});
+  window.addEventListener('resize',measure,{passive:true});
+  if('ResizeObserver' in window){
+    const observer=new ResizeObserver(()=>{if(enabled) measure();});
+    panels.forEach(panel=>observer.observe(panel));
+  }
+  if(media.addEventListener) media.addEventListener('change',configure);
+  else media.addListener(configure);
+  configure();
+})();
+</script>
+</body>
+</html>
