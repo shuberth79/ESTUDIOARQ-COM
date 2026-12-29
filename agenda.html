@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es-EC">
-<head> <!-- RESUMEN DE ACTUALIZACION: SEO tecnico: URL canonica propia de Agenda (9); conserva noindex (8) y la logica de reservas original -------- (28/12/2026) -->
+<head><meta name="referrer" content="no-referrer"> <!-- RESUMEN DE ACTUALIZACION: Reserva directa sin confirmación adicional por correo, invitación Google Meet y aviso al organizador; conserva canonical y noindex. Diseño intacto ----------(29/12/2026) -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agenda una reunión — ESTUDIOARQ</title>
@@ -63,7 +63,7 @@
 
         <div class="booking-confirm" id="confirmStep">
           <h2>Confirma tu reunión</h2>
-          <p class="sub">Te enviaremos un enlace por email para confirmar tu reunión.</p>
+          <p class="sub">Recibirás una invitación de Google Calendar con los datos de tu reunión.<!-- Reserva directa sin correo previo ----------(28/12/2026) --></p>
           <div class="booking-summary" id="bookingSummary"></div>
           <form id="bookingForm">
             <div class="form-row">
@@ -74,14 +74,14 @@
             <div class="field"><label for="bMensaje">¿De qué quieres hablar?</label><textarea id="bMensaje" name="mensaje" placeholder="Construcción, consultoría, asesoría, ArchViz..."></textarea></div>
             <!-- Campo señuelo antispam (oculto, no altera el diseño) ----------(28/12/2026) --><div hidden aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><div style="display:flex; gap:12px; flex-wrap:wrap;">
               <button type="button" class="btn btn-outline-dark" id="backBtn" style="flex:0 0 auto;">Volver</button>
-              <button type="submit" class="btn btn-solid" style="flex:1;">Solicitar reunión</button>
+              <button type="submit" class="btn btn-solid" style="flex:1;">Confirmar reunión</button><!-- Invitación directa ----------(28/12/2026) -->
             </div>
           </form>
         </div>
 
         <div class="form-success" id="bookingSuccess">
           <p>Reunión agendada</p>
-          <span id="bookingSuccessDetail">Te esperamos — recibirás la confirmación por WhatsApp y email.</span>
+          <span id="bookingSuccessDetail">Recibirás una invitación de Google Calendar por correo electrónico.</span>
         </div>
       </div>
     </div>
@@ -143,7 +143,7 @@
     const continueBtn = $('continueBtn'), slotStep = $('slotStep'), confirmStep = $('confirmStep');
     const form = $('bookingForm'), backBtn = $('backBtn'), status = $('bookingStatus');
     const submit = form.querySelector('[type=submit]');
-    const endpoint = 'https://script.google.com/macros/s/AKfycbwrvqR_AnBEbXvERJ0Jl6IvDiMqDEwXQsL94C22Fs-fiDGNzRU9v1lluvOvytPQLVWD/exec'; // Conexión con la aplicación web de Google Apps Script ----------(28/12/2026)
+    const endpoint = 'https://script.google.com/macros/s/AKfycbwrvqR_AnBEbXvERJ0Jl6IvDiMqDEwXQsL94C22Fs-fiDGNzRU9v1lluvOvytPQLVWD/exec?mode=direct'; // Reserva directa desde el Apps Script oficial, modo directo oficial ----------(29/12/2026)
     const dateKey = d => new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Guayaquil', year:'numeric', month:'2-digit', day:'2-digit'}).format(d);
     const fmt = d => new Intl.DateTimeFormat('es-EC', {timeZone:'America/Guayaquil',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
     const days = Array.from({length:6}, (_, i) => new Date(dateKey(new Date())+'T12:00:00-05:00').getTime() + (i+1)*86400000).map(t => new Date(t));
@@ -189,7 +189,7 @@
       loaded=false; bookingEnabled=false; nonce=''; selected=null; renderDays();renderSlots();
       msg('Consultando horarios disponibles…');
       try {
-        const d=await request(endpoint+'?start='+dateKey(days[0])+'&end='+dateKey(days[days.length-1]));
+        const d=await request(endpoint+'&start='+dateKey(days[0])+'&end='+dateKey(days[days.length-1]));
         if(!Array.isArray(d.available)) throw new Error('Respuesta de disponibilidad no válida.');
         available=new Set(d.available.map(t=>new Date(t).toISOString()));
         demo=d.demo===true; bookingEnabled=d.bookingEnabled===true; nonce=typeof d.nonce==='string'?d.nonce:''; loaded=true; msg(bookingEnabled?'':'Consulta de horarios activa. Las reservas aún están desactivadas.');
@@ -208,12 +208,12 @@
       submit.disabled=true;backBtn.disabled=true;msg('Comprobando disponibilidad y enviando la solicitud…');
       const chosen=selected, day=days[selectedDay], data=Object.fromEntries(new FormData(form));
       try {
-        const r=await request(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...data,start:chosen.start,timezone:'America/Guayaquil',nonce})});
-        if(r.pending!==true&&r.confirmed!==true)throw new Error('No se ha recibido confirmación de la solicitud.'); // Distinguir solicitud de reserva confirmada ----------(28/12/2026)
+        const r=await request(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...data,start:chosen.start,timezone:'America/Guayaquil',nonce,mode:'direct'})});
+        if(r.confirmed!==true)throw new Error('No se ha confirmado la reserva.'); // Confirmar solo si Google registra la cita ----------(28/12/2026)
         confirmStep.classList.remove('is-visible');
         $('bookingSuccess').style.display='block';
-        $('bookingSuccess').querySelector('p').textContent=r.pending===true?'Solicitud enviada':r.demo?'Prueba completada':'Reunión agendada';
-        $('bookingSuccessDetail').textContent=labelDay(day)+' · '+chosen.label+' (hora Ecuador). '+(r.pending===true?'Revisa tu correo y confirma mediante el enlace en los próximos 15 minutos. La franja solo se reserva al confirmar.':r.demo?'Reserva simulada; no se ha enviado ninguna invitación.':'Recibirás la confirmación por correo electrónico.');
+        $('bookingSuccess').querySelector('p').textContent=r.demo?'Prueba completada':'Reunión agendada';
+        $('bookingSuccessDetail').textContent=labelDay(day)+' · '+chosen.label+' (hora Ecuador). '+(r.demo?'Reserva simulada; no se ha enviado ninguna invitación.':'Recibirás una invitación de Google Calendar por correo electrónico.');
         dayList.querySelectorAll('button').forEach(b=>b.disabled=true);
         msg('');
       } catch(e) {
