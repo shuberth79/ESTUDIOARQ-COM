@@ -36,8 +36,15 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600;700&family=Poppins:wght@600;700&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<style>
+/* Marca original INSPECTA, Manrope 800 y punto circular de la app; servicio 05 ----------(30/12/2026) */
+.service-row .inspecta-service-heading{display:flex;flex-direction:column;align-items:flex-start;gap:4px;}
+.inspecta-service-logo{display:inline-flex;align-items:baseline;gap:0;line-height:1;font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:26px;letter-spacing:-.5px;color:#7C776F;} /* Aclarado optico del peso 800 para equilibrar con el subtitulo ----------(30/12/2026) */
+.inspecta-service-dot{width:7px;height:7px;background:currentColor;border-radius:50%;margin-left:2px;display:inline-block;position:relative;top:1px;flex:none;}
+.inspecta-service-sub{font-family:Manrope,system-ui,sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;line-height:1.15;color:var(--ink-soft);}
+</style>
 </head>
 <body>
 
@@ -223,6 +230,22 @@
         </ul>
         <div class="row-line"></div>
       </div>
+
+
+      <a class="service-row reveal" href="inspecta.html" style="cursor:pointer;text-decoration:none;" aria-label="Explorar inspecciones técnicas de viviendas en Inspecta"> <!-- Servicio 05 INSPECTA by ESTUDIOARQ - (30/12/2026) -->
+        <div class="num">05</div>
+        <div>
+          <h3 class="inspecta-service-heading"><span class="inspecta-service-logo">Inspecta<span class="inspecta-service-dot" aria-hidden="true"></span></span><span class="inspecta-service-sub">Inspecciones técnicas</span></h3> <!-- Logo monocromatico, mismo color de Servicios ----------(30/12/2026) -->
+          <p class="desc">Revisión técnica de preentrega para recibir casas y departamentos con respaldo profesional.</p>
+        </div>
+        <ul class="tags">
+          <li>Recepción de viviendas nuevas</li>
+          <li>Revisión de acabados e instalaciones</li>
+          <li>Informe técnico con fotografías</li>
+          <li>Control de reparaciones</li>
+        </ul>
+        <div class="row-line"></div>
+      </a>
       </div>
     </div>
   </section>
