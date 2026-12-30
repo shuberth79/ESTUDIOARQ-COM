@@ -12,7 +12,7 @@
   <meta property="og:title" content="Diseño arquitectónico en Guayaquil y Samborondón | ESTUDIOARQ">
   <meta property="og:description" content="Arquitectura de viviendas y espacios comerciales. Del concepto a una propuesta de diseño clara y coherente con tu proyecto.">
   <meta property="og:url" content="https://estudioarq-com.vercel.app/diseno-arquitectonico.html">
-  <meta property="og:image" content="https://estudioarq-com.vercel.app/assets/hero/diseno-arquitectonico/01-maldini.jpg">
+  <meta property="og:image" content="https://estudioarq-com.vercel.app/assets/hero/diseno-arquitectonico/01-papelesa.jpg">
   <meta property="og:locale" content="es_EC">
   <script type="application/ld+json">
   {
@@ -215,10 +215,14 @@
     }
     /* Carrusel residencial propio: imagen completa y sin zoom inicial en todas las pantallas -------- (29/12/2026) */
     .da-page .da-hero-carousel{position:absolute;inset:0;z-index:0;overflow:hidden;background:#292520;}
-    .da-page .da-hero-slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity 1.5s ease,visibility 1.5s;overflow:hidden;}
+    .da-page .da-hero-slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity 1.6s ease,visibility 1.6s;overflow:hidden;}
     .da-page .da-hero-slide.is-active{opacity:1;visibility:visible;}
     .da-page .da-hero-slide::before{content:"";position:absolute;inset:-22px;background:var(--da-image) center/cover no-repeat;filter:blur(16px) brightness(.53);}
     .da-page .da-hero-slide img{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:center;transform:translateY(var(--da-hero-shift,0px));}
+    /* Tablet y formatos cuadrados: imagen de altura completa como hero principal; reserva del parallax -------- (29/12/2026) */
+    @media(min-width:681px) and (max-aspect-ratio:3/2){
+      .da-page .da-hero-slide img{position:relative;top:-24px;height:calc(100% + 24px);object-fit:cover;}
+    }
     .da-page .da-hero::after{pointer-events:none;}
     .da-page .da-hero-controls{position:absolute;z-index:3;bottom:25px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:8px;}
     .da-page .da-hero-controls[hidden]{display:none!important;}
@@ -228,14 +232,24 @@
     .da-page .da-hero-toggle{font-size:.82rem;}
     .da-page .da-hero-controls button:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
     @media(max-width:680px){
-      /* Franja panoramica sin recorte y texto a plomo a la derecha -------- (29/12/2026) */
-      .da-page .da-hero{min-height:90svh;padding:105px 0 42px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;}
-      .da-page .da-hero-carousel{position:relative;inset:auto;flex:none;width:100%;aspect-ratio:16/9;min-height:0;}
-      .da-page .da-hero-slide::before{display:none;}
-      .da-page .da-hero-slide img{transform:none;}
-      .da-page .da-hero::after{display:none;}
-      .da-page .da-hero-controls{position:relative;left:auto;bottom:auto;transform:none;margin:0 auto 15px;flex:none;}
-      .da-page .da-hero .wrap{padding-top:10px;}
+      /* Actualizacion: texto superpuesto al hero, degradado y encuadre intermedio del carrusel en movil -------- (29/12/2026) */
+      .da-page .da-hero{min-height:90svh;height:auto;padding:105px 0 94px;display:flex;align-items:flex-end;}
+      .da-page .da-hero-carousel{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;}
+      .da-page .da-hero-slide::before{inset:-14px;background-position:center;filter:blur(10px) brightness(.66);}
+      .da-page .da-hero-slide img{position:absolute;top:clamp(54px,7svh,64px);left:0;width:100%;height:clamp(260px,36svh,350px);object-fit:cover;object-position:center;transform:none;mask-image:linear-gradient(to bottom,transparent 0%,#000 4%,#000 72%,transparent 100%);}
+      .da-page .da-hero::after{background:linear-gradient(270deg,rgba(17,15,12,.27),transparent 90%),linear-gradient(180deg,rgba(17,15,12,.12) 0%,rgba(17,15,12,.08) 27%,rgba(17,15,12,.46) 48%,rgba(17,15,12,.78) 73%,rgba(17,15,12,.91) 100%);}
+      .da-page .da-hero-controls{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);margin:0;}
+      .da-page .da-hero .wrap{padding-top:0;}
+    }
+    /* Zoom out continuo en movil, anclaje superior y parallax de escritorio -------- (29/12/2026) */
+    @keyframes daHeroZoomOut{from{transform:translateY(var(--da-hero-shift,0px)) scale(1.08);}to{transform:translateY(var(--da-hero-shift,0px)) scale(1);}}
+    @media(max-width:680px) and (prefers-reduced-motion:no-preference){
+      .da-page .da-hero-slide img{transform-origin:center top;animation:daHeroZoomOut 6.6s linear both;}
+    }
+    /* Web/tablet: conservar contain de Vercel y agregar Ken Burns del hero principal sin cambiar encuadre final - (29/12/2026) */
+    @keyframes daHeroWebZoomOut{from{transform:translateY(var(--da-hero-shift,0px)) scale(1.12);}to{transform:translateY(var(--da-hero-shift,0px)) scale(1);}}
+    @media(min-width:681px) and (prefers-reduced-motion:no-preference){
+      .da-page .da-hero-slide img{animation:daHeroWebZoomOut 9s ease-out forwards;}
     }
     @media(prefers-reduced-motion:reduce){
       .da-page .da-hero-slide,.da-page .da-hero-dot::before{transition:none;}
@@ -272,15 +286,15 @@
 <main class="da-page" id="top">
   <!-- 01 Hero: imagen real del portafolio, parallax de página interna y llamadas a la acción -->
   <section class="page-hero da-hero" data-bg="dark" aria-labelledby="da-titulo">
-    <div class="da-hero-carousel" role="group" aria-label="Proyectos de vivienda">
-      <figure class="da-hero-slide is-active" style="--da-image:url('assets/hero/diseno-arquitectonico/01-maldini.jpg')" data-caption="Residencia Maldini · Plaza Lagos, Samborondón" aria-hidden="false">
-        <img src="assets/hero/diseno-arquitectonico/01-maldini.jpg" alt="Residencia Maldini en Plaza Lagos, Samborondón: pórtico neoclásico y ventanales altos" decoding="async" fetchpriority="high">
+    <div class="da-hero-carousel" role="group" aria-label="Proyectos residenciales y comerciales">
+      <figure class="da-hero-slide is-active" style="--da-image:url('assets/hero/diseno-arquitectonico/01-papelesa.jpg')" data-caption="Papelesa · Guayaquil" aria-hidden="false">
+        <img src="assets/hero/diseno-arquitectonico/01-papelesa.jpg" alt="Proyecto Papelesa en Guayaquil: fachada comercial contemporánea, pórtico de acceso y ventanales iluminados" decoding="async" fetchpriority="high">
       </figure>
       <figure class="da-hero-slide" style="--da-image:url('assets/hero/diseno-arquitectonico/02-vivienda.jpg')" data-caption="Diseño residencial · Fachada contemporánea" aria-hidden="true">
         <img src="assets/hero/diseno-arquitectonico/02-vivienda.jpg" alt="Vivienda contemporánea de dos plantas con ventanales de doble altura, jardín y garaje" decoding="async" fetchpriority="low">
       </figure>
-      <figure class="da-hero-slide" style="--da-image:url('assets/hero/diseno-arquitectonico/03-vivienda.jpg')" data-caption="Diseño residencial · Fachada y jardín" aria-hidden="true">
-        <img src="assets/hero/diseno-arquitectonico/03-vivienda.jpg" alt="Vivienda de dos plantas con cubierta de tejas, revestimiento de piedra y jardín tropical" decoding="async" fetchpriority="low">
+      <figure class="da-hero-slide" style="--da-image:url('assets/hero/diseno-arquitectonico/03-andec.jpg')" data-caption="ANDEC · Arquitectura corporativa" aria-hidden="true">
+        <img src="assets/hero/diseno-arquitectonico/03-andec.jpg" alt="Edificio ANDEC con fachada de hormigón, celosías horizontales y acceso acristalado" decoding="async" fetchpriority="low">
       </figure>
       <figure class="da-hero-slide" style="--da-image:url('assets/hero/diseno-arquitectonico/04-vivienda.jpg')" data-caption="Diseño residencial · Volúmenes contemporáneos" aria-hidden="true">
         <img src="assets/hero/diseno-arquitectonico/04-vivienda.jpg" alt="Vivienda contemporánea de volúmenes minimalistas, acceso cubierto y fachada acristalada" decoding="async" fetchpriority="low">
@@ -293,9 +307,9 @@
       </figure>
     </div>
     <div class="da-hero-controls" role="group" aria-label="Controles del carrusel" hidden>
-      <button type="button" class="da-hero-dot" aria-label="Ver proyecto 1: Residencia Maldini · Plaza Lagos, Samborondón" aria-current="true"></button>
+      <button type="button" class="da-hero-dot" aria-label="Ver proyecto 1: Papelesa · Guayaquil" aria-current="true"></button>
       <button type="button" class="da-hero-dot" aria-label="Ver proyecto 2: Diseño residencial · Fachada contemporánea" aria-current="false"></button>
-      <button type="button" class="da-hero-dot" aria-label="Ver proyecto 3: Diseño residencial · Fachada y jardín" aria-current="false"></button>
+      <button type="button" class="da-hero-dot" aria-label="Ver proyecto 3: ANDEC · Arquitectura corporativa" aria-current="false"></button>
       <button type="button" class="da-hero-dot" aria-label="Ver proyecto 4: Diseño residencial · Volúmenes contemporáneos" aria-current="false"></button>
       <button type="button" class="da-hero-dot" aria-label="Ver proyecto 5: Diseño residencial · Arquitectura y paisaje" aria-current="false"></button>
       <button type="button" class="da-hero-dot" aria-label="Ver proyecto 6: Monte Carlo · Vivienda costera" aria-current="false"></button>
@@ -304,7 +318,7 @@
     <div class="wrap">
       <div class="da-hero-copy">
       <div class="rule"></div>
-      <p class="eyebrow">Consultoría · Arquitectura residencial y comercial</p>
+      <p class="eyebrow">Arquitectura residencial y comercial</p>
       <h1 id="da-titulo" class="hover-zoom">Diseño arquitectónico en Guayaquil y Samborondón</h1>
       <p class="desc">Proyectamos viviendas y espacios comerciales que respondan a tu manera de vivir, al entorno y a tu inversión. Del concepto a una propuesta arquitectónica que puedas visualizar y entender.</p>
       <div class="hero-actions">
@@ -312,7 +326,7 @@
         <a href="#da-proyectos" class="btn btn-outline-light btn-sweep"><span class="btn-label">Ver proyectos</span></a>
       </div>
       </div>
-      <div class="da-caption"><span>ESTUDIOARQ · Diseño &amp; consultoría</span><span id="da-hero-caption">Residencia Maldini · Plaza Lagos, Samborondón</span></div>
+      <div class="da-caption"><span>ESTUDIOARQ · Diseño &amp; consultoría</span><span id="da-hero-caption">Papelesa · Guayaquil</span></div>
     </div>
   </section>
 
@@ -645,13 +659,15 @@
   let current=0,timer=0,paused=reduced.matches,visible=true,frame=0;
   function show(index){
     index=(index+slides.length)%slides.length;
+    // Reiniciar solo el zoom entrante; la imagen saliente sigue animada durante el crossfade -------- (29/12/2026)
+    if(index!==current && !reduced.matches){const img=slides[index].querySelector('img');img.style.animation='none';void img.offsetWidth;img.style.animation='';}
     slides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===index);slide.setAttribute('aria-hidden',String(i!==index));dots[i].setAttribute('aria-current',String(i===index));});
     current=index;caption.textContent=slides[index].dataset.caption;
   }
   function refresh(){
     if(timer){clearInterval(timer);timer=0;}
     toggle.textContent=paused?'▶':'Ⅱ';toggle.setAttribute('aria-label',paused?'Reproducir carrusel':'Pausar carrusel');
-    if(!paused && !document.hidden && visible)timer=setInterval(()=>show(current+1),6500);
+    if(!paused && !document.hidden && visible)timer=setInterval(()=>show(current+1),5000);
   }
   dots.forEach((dot,index)=>dot.addEventListener('click',()=>{show(index);paused=true;refresh();}));
   toggle.addEventListener('click',()=>{paused=!paused;refresh();});
